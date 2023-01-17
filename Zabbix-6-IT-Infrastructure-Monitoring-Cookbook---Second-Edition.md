@@ -1,10 +1,11 @@
-# Prefacio
-# Capítulo 1: Instalación de Zabbix y primeros pasos con el frontend
-# Capítulo 2: Preparando las cosas con la gestión de usuarios de Zabbix
-# Capítulo 4: Trabajar con disparadores y alertas
-# Capítulo 5: Cree sus propias plantillas estructuradas
-# Capítulo 6: Visualización de datos, inventario e informes
-# Capítulo 7: Uso de Discovery para la creación automática
-# Capítulo 8: Configuración de proxies Zabbix
-# Capítulo 9: Integración de Zabbix con servicios externos
-# Capítulo 10: Ampliación de la funcionalidad de Zabbix con scripts personalizados y la API de Zabbix
+## Prefacio
+## Capítulo 1: Instalación de Zabbix y primeros pasos con el frontend
+## Capítulo 2: Preparando las cosas con la gestión de usuarios de Zabbix
+## Capítulo 4: Trabajar con disparadores y alertas
+## Capítulo 5: Cree sus propias plantillas estructuradas
+## Capítulo 6: Visualización de datos, inventario e informes
+## Capítulo 7: Uso de Discovery para la creación automática
+## Capítulo 8: Configuración de proxies Zabbix
+## Capítulo 9: Integración de Zabbix con servicios externos
+## Capítulo 10: Ampliación de la funcionalidad de Zabbix con scripts personalizados y la API de Zabbix
+## Capítulo 11: Mantenimiento de la configuración de Zabbix
