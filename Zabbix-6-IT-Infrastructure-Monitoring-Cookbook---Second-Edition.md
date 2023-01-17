@@ -9,3 +9,6 @@
 ## Capítulo 9: Integración de Zabbix con servicios externos
 ## Capítulo 10: Ampliación de la funcionalidad de Zabbix con scripts personalizados y la API de Zabbix
 ## Capítulo 11: Mantenimiento de la configuración de Zabbix
+## Capítulo 12: Gestión avanzada de bases de datos Zabbix
+## Capítulo 13: Llevar Zabbix a la nube con Zabbix Cloud Integration
+## Capítulo 14:Otros libros que le pueden interesar
