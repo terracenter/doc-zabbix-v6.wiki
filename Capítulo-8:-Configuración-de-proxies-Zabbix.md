@@ -133,14 +133,16 @@ Mucha información valiosa se intercambia entre los servidores Zabbix y los prox
 6. Ahora, haga clic en el botón azul Añadir, que nos llevará de nuevo a nuestra página de resumen de proxy.
 7. La parte Última vez visto (edad) de su proxy recién añadido ahora debe mostrar un valor de tiempo, en lugar de Nunca:
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_004.jpg)
-Figura 8.4 - Página Administración | Proxies, Última visita (edad)
+
+`Figura 8.4 - Página Administración | Proxies, Última visita (edad)`
 
 ### Cómo funciona...
 Añadir proxies no es la tarea más difícil después de que ya hemos hecho la parte de instalación. Después de los pasos que dimos en esta receta, estamos listos para empezar a monitorear con este proxy.
 
 El proxy que acabamos de agregar es un proxy pasivo. Estos proxies funcionan recibiendo configuración del servidor Zabbix, que el servidor Zabbix envía al proxy Zabbix en el puerto 10051:
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_005.jpg)
-Figura 8.5 - Diagrama de la conexión proxy activa
+
+`Figura 8.5 - Diagrama de la conexión proxy activa`
 
 Una vez que el proxy pasivo sabe qué monitorizar, cada vez que el servidor Zabbix sondea en busca de datos, éstos se envían de vuelta en el mismo flujo TCP. Esto significa que la conexión siempre se inicia desde el lado del servidor Zabbix. Una vez configurado, el servidor Zabbix seguirá enviando cambios de configuración y seguirá sondeando para obtener nuevos datos.
 
@@ -154,20 +156,23 @@ Necesitarás el host `lar-book-proxy-active` para esta receta, listo e instalado
 ### Cómo hacerlo...
 1. Vamos a empezar por iniciar sesión en nuestro frontend Zabbix y navegar a Administración | Proxies:
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_006.jpg)
-Figura 8.6 - Página Administración | Proxies, sin proxies activos
+
+`Figura 8.6 - Página Administración | Proxies, sin proxies activos`
 
 2. Nuestra página de Proxies es donde hacemos toda la configuración relacionada con los proxies.
 3. Vamos a añadir un nuevo proxy pulsando el botón azul Crear proxy en la esquina superior derecha.
 4. Esto nos llevará a la página Crear proxy, donde rellenaremos la siguiente información:
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_007.jpg)
-Figura 8.7 - Administración | Proxies, Página Crear proxy, lar-book-proxy-active
+
+`Figura 8.7 - Administración | Proxies, Página Crear proxy, lar-book-proxy-active`
 
 **Consejo**
 La dirección del Proxy es opcional para nuestro proxy activo. No es necesario añadirla para que el proxy Zabbix funcione, pero se recomienda para mantener las cosas claras. La adición de la dirección Proxy también funciona como una especie de lista blanca en este caso, ya que sólo la dirección IP en la lista se le permitirá conectarse.
 
 5. Antes de pulsar el botón azul Añadir, echemos un vistazo a la pestaña Cifrado:
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_008.jpg)
-Figura 8.8 - Administración | Proxies, página Crear cifrado de proxy, lar-book-proxy-active
+
+`Figura 8.8 - Administración | Proxies, página Crear cifrado de proxy, lar-book-proxy-active`
 
 6. Por defecto, No encryption está marcado aquí, lo que dejaremos así para esta receta.
 7. Ahora, haga clic en el botón azul Add, que nos llevará de vuelta a la página de resumen del proxy.
@@ -176,7 +181,8 @@ Figura 8.8 - Administración | Proxies, página Crear cifrado de proxy, lar-book
 
 9. Por defecto, la frecuencia con la que el proxy solicita cambios de configuración es de 3.600 segundos (es decir, 1 hora):
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_009.jpg)
-Figura 8.9 - Fichero de configuración del proxy Zabbix, ConfigFrequency
+
+`Figura 8.9 - Fichero de configuración del proxy Zabbix, ConfigFrequency`
 
 **Sugerencia**
 Para proxies Zabbix activos, también es posible forzar al proxy Zabbix a solicitar datos de configuración al servidor Zabbix con `zabbix_proxy -R config_cache_reload`. Tenga en cuenta que esto no funcionará en un proxy Zabbix pasivo.
@@ -184,6 +190,45 @@ Para proxies Zabbix activos, también es posible forzar al proxy Zabbix a solici
 10. La parte Last seen (age) de su proxy recién añadido debería mostrar ahora un valor de tiempo, en lugar de Never.
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_010.jpg)
 
+`Figura 8.10 - Página Administración | proxies, Última visita (edad)`
+
+Dependiendo de su configuración en el archivo de configuración del proxy, la parte Última vez visto (edad) puede tardar un poco en cambiar.
+
+**Nota importante**
+
+Sondear el servidor Zabbix para la configuración con demasiada frecuencia puede aumentar la carga, pero sondear con poca frecuencia dejará su proxy Zabbix esperando una nueva configuración. Elija la frecuencia que mejor se adapte a su entorno.
+
+### Cómo funciona...
+Si has seguido la receta Trabajar con proxies pasivos de Zabbix de este capítulo, los pasos son prácticamente los mismos, excepto la parte en la que añadimos el modo proxy y la parte en la que comprobamos el valor ConfigFrequency.
+
+El proxy que acabamos de añadir es un proxy activo que funciona solicitando una configuración al servidor Zabbix en el puerto 10051.
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_011.jpg)
+
+`Figura 8.11 - Diagrama de la conexión proxy activa`
+
+El proxy Zabbix sigue solicitando cambios en la configuración, y sigue enviando los nuevos datos recogidos al servidor Zabbix cada segundo o envía un heartbeat si no hay datos disponibles.
+
+**Nota importante**
+
+Es recomendable utilizar proxies activos de Zabbix, ya que podemos utilizarlos para reducir la carga de nuestro servidor Zabbix. Utilice el proxy pasivo sólo cuando tenga una buena razón para hacerlo.
+
+***
+## Monitorizando hosts con el proxy Zabbix
+Tenemos nuestros proxies Zabbix activo y pasivo listos para usar, así que ahora es el momento de añadir algunos hosts a ellos. Configurar el frontend de Zabbix para monitorizar hosts con proxies Zabbix funciona más o menos de la misma manera que monitorizar directamente desde el servidor Zabbix. Sin embargo, el backend y el diseño cambian completamente, lo que explicaré en la sección Cómo funciona... de esta receta.
+
+### Preparación
+Asegúrese de tener listos su proxy pasivo `lar-book-proxy-passive` y su proxy activo `lar-book-proxy-active` siguiendo todas las recetas anteriores de este capítulo.
+
+También necesitarás tu servidor Zabbix y al menos dos hosts para monitorizar. Usaremos `lar-book-agent_snmp` y `lar-book-agent` en el ejemplo, pero cualquier host con un agente Zabbix activo y pasivo funcionará.
+
+### Cómo hacerlo...
+Configuraremos un host tanto en nuestro proxy activo como en nuestro proxy pasivo para mostrarte cuál es la diferencia entre ambos. Empecemos con el proxy pasivo.
+
+#### Proxy pasivo
+1. Vamos a empezar esta receta iniciando sesión en nuestro frontend Zabbix y navegando a Configuración | Hosts.
+2. Añadimos el host con el agente pasivo a nuestro proxy pasivo. En mi caso, este es el host `lar-book-agent_snmp`.
+3. Haga clic en el host `lar-book-agent_snmp` y cambie el campo Monitorizado por proxy a `lar-book-proxy-passive`, como en la siguiente captura de pantalla:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_012.jpg)
 
 
 
