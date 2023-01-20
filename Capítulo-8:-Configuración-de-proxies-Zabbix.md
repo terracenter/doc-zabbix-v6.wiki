@@ -454,9 +454,11 @@ También podemos monitorizar nuestro proxy Zabbix remotamente desde nuestro serv
 
 2. Edite las siguientes líneas para que coincidan con la dirección de su servidor Zabbix (cada nodo en un clúster HA):
 
-`Server=127.0.0.1,10.16.16.152`
-`ServerActive=127.0.0.1,10.16.16.152`
+<code>
+Server=127.0.0.1,10.16.16.152`
 
+ServerActive=127.0.0.1,10.16.16.152`
+<code>
 
 
 
