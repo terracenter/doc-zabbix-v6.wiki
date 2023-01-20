@@ -31,54 +31,69 @@ También necesitarás un repositorio Zabbix para esta receta. Echa un vistazo al
 ## Cómo hacerlo...
 1. Empecemos por iniciar sesión en la interfaz de línea de comandos (CLI) de nuestro nuevo `host lar-book-proxy-passive`.
 2. Ahora, ejecute el siguiente comando para añadir el repositorio Zabbix para CentOS 8:
-<code>:
+```bash
 rpm -Uvh https://repo.zabbix.com/zabbix/6.0/rhel/8/ x86_64/zabbix-release-6.0-1.el8.noarch.rpm
 dnf clean all
-
+```
 Para Ubuntu, ejecute este comando:
-<code>:
+```bash
 wget https://repo.zabbix.com/zabbix/6.0/ubuntu/pool/ main/z/zabbix-release/zabbix-release_6.0-1+ubuntu20.04_all.deb
 dpkg -i zabbix-release_6.0-1+ubuntu20.04_all.deb
 apt update
+```
 
 3. Ahora, instale el proxy Zabbix ejecutando el siguiente comando.
 
 Sistemas basados en RHEL:
-dnf install zabbix-proxy-sqlite3
+```bash
+    dnf install zabbix-proxy-sqlite3
+```
 
 Sistemas Ubuntu:
-<code>:
+```bash
 apt install zabbix-proxy-sqlite3
+```
 
 **Consejo**
 En servidores basados en RHEL, no olvides poner Security-Enhanced Linux (SELinux) en permisivo o permitir el proxy Zabbix en SELinux para producción. Para entornos de laboratorio está bien poner SELinux en permisivo, pero en producción recomendaría dejarlo activado. Para sistemas Ubuntu, en un entorno de laboratorio, podemos desactivar AppArmor.
 
 4. Ahora, edita la configuración del proxy de Zabbix ejecutando el siguiente comando:
-<code>:
+```bash
 vim /etc/zabbix/zabbix_proxy.conf
+```
 
 5. Empecemos por configurar el modo proxy en el proxy pasivo. El modo será 1 en este proxy. En el proxy activo, será 0:
-<code>:
+```bash
 ProxyMode=1
-
+```
 6. Cambia la siguiente línea por la dirección de tu servidor Zabbix:
-`Server=10.16.16.152`
+```bash
+Server=10.16.16.152
+```
 
 **Nota importante**
 Cuando trabaje con un servidor Zabbix en Alta Disponibilidad (HA), asegúrese de añadir aquí las direcciones IP del servidor Zabbix para cada uno de los nodos de su cluster. El proxy sólo enviará datos al nodo activo. Tenga en cuenta que los nodos HA están delimitados por un punto y coma (;) en lugar de una coma (,).
 
 7. Cambie la siguiente línea por el nombre de host de su proxy:
-`Hostname=lar-book-proxy-passive`
+```bash
+Hostname=lar-book-proxy-passive
+```
 
 8. Como vamos a utilizar la versión `sqlite` del proxy para el ejemplo, cambie el parámetro `DBName` por el siguiente:
+```bash
 DBName=/tmp/zabbix_proxy.db
+```
 
 9. Ahora puede habilitar el proxy Zabbix e iniciarlo con los siguientes dos comandos:
-`systemctl enable zabbix-proxy`
-`systemctl start zabbix-proxy`
+```bash
+systemctl enable zabbix-proxy
+systemctl start zabbix-proxy
+```
 
 10. Es posible que desee comprobar que los registros de proxy Zabbix se reiniciará, con el siguiente comando:
-`tail -f /var/log/zabbix/zabbix_proxy.log`
+```bash
+tail -f /var/log/zabbix/zabbix_proxy.log
+```
 
 ## Cómo funciona...
 Hay tres versiones de Zabbix proxy para trabajar:
@@ -94,7 +109,9 @@ Tenga en cuenta que las versiones sqlite3 pueden no ser adecuadas para proxies Z
 Elija siempre el tipo correcto de proxy Zabbix para lo que espera necesitar en el futuro. Aunque es fácil cambiar de proxy más tarde, no te pases con esta elección ya que podrías ahorrarte horas en el futuro.
 
 Lo mejor de la versión `sqlite3 `es que si tenemos problemas con la base de datos, es muy fácil ejecutar lo siguiente:
-`rm -rf /tmp/zabbix_proxy.db`
+```bash
+rm -rf /tmp/zabbix_proxy.db
+```
 
 Zabbix proxy entonces crea una nueva base de datos en el arranque, y estamos listos para empezar a recoger de nuevo. Tenga en cuenta que podemos perder alguna información que está en la base de datos proxy y que aún no se ha enviado al servidor Zabbix.
 
@@ -179,7 +196,9 @@ La dirección del Proxy es opcional para nuestro proxy activo. No es necesario a
 6. Por defecto, No encryption está marcado aquí, lo que dejaremos así para esta receta.
 7. Ahora, haga clic en el botón azul Add, que nos llevará de vuelta a la página de resumen del proxy.
 8. Inicie sesión en la CLI y compruebe la configuración con el siguiente comando:
-`vim /etc/zabbix/zabbix_proxy.conf`
+```bash
+vim /etc/zabbix/zabbix_proxy.conf
+```
 
 9. Por defecto, la frecuencia con la que el proxy solicita cambios de configuración es de 3.600 segundos (es decir, 1 hora):
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_009.jpg)
@@ -235,7 +254,8 @@ Configuraremos un host tanto en nuestro proxy activo como en nuestro proxy pasiv
 `Figura 8.12- Configuración | Hosts, página Editar host para el host lar-book-agent_snmp`
 
 4. Ahora, haga clic en el botón azul Actualizar. Nuestro host será ahora monitorizado por el proxy Zabbix.
-Nota importante
+
+**Nota importante**
 
 Debido al intervalo de actualización de la configuración de 1 hora, podemos ver que el icono SNMP se vuelve gris temporalmente, y puede tardar hasta 1 hora antes de que la monitorización continúe. Sea paciente o fuerce una recarga de la caché de configuración tanto en el servidor Zabbix como en el proxy Zabbix.
 
@@ -248,12 +268,14 @@ Debido al intervalo de actualización de la configuración de 1 hora, podemos ve
 
 3. Ahora, haga clic en el botón azul Actualizar.
 4. En la CLI de nuestro host Linux `lar-book-agent` monitorizado, ejecute el siguiente comando:
-
-`vim /etc/zabbix/zabbix_agent2.conf`
+```bash
+vim /etc/zabbix/zabbix_agent2.conf
+```
 
 5. Cuando trabajamos con un agente Zabbix activo necesitamos asegurarnos de añadir la dirección IP del proxy en la siguiente línea:
-
-`ServerActive=`
+```bash
+ServerActive=
+```
 
 Nuestro host será ahora monitorizado por el proxy Zabbix. Una vez más, esto puede tardar hasta una hora.
 
@@ -319,34 +341,37 @@ Comencemos editando nuestra regla de descubrimiento y luego pasamos a editar nue
 Comenzando con las reglas de descubrimiento de Zabbix, vamos a ver cómo asegurarnos de que hacemos esto desde el proxy de Zabbix:
 
 1. Inicie sesión en la CLI de `lar-book-disc-lnx` y edite el archivo `/etc/zabbix/` ``zabbix_agent2.conf``. Edite las siguientes líneas para incluir nuestra dirección de proxy Zabbix:
-
-`Server=127.0.0.1,10.16.16.152,10.16.16.160,10.16.16.161`
-`ServerActive=10.16.16.160`
+```bash
+Server=127.0.0.1,10.16.16.152,10.16.16.160,10.16.16.161
+ServerActive=10.16.16.160
+```
 
 2. Reinicie su agente Zabbix ejecutando el siguiente comando:
-
-`systemctl restart zabbix-agent2`
+```bash
+systemctl restart zabbix-agent2
+```
 
 3. Ahora, asegúrese de iniciar sesión en `lar-book-disc-win` y editar el archivo `C:\Program Files\Zabbix agent\zabbix_agent2`. Edite las siguientes líneas para incluir nuestra dirección proxy Zabbix:
-
-`Server=127.0.0.1,10.16.16.152,10.16.16.160,10.16.16.161`
-`ServerActive=10.16.16.160`
+```bash
+Server=127.0.0.1,10.16.16.152,10.16.16.160,10.16.16.161
+ServerActive=10.16.16.160
+```
 
 **Nota importante**
 
 En las líneas `ServerActive` de nuestros ficheros de configuración, asegúrate de incluir sólo el proxy Zabbix al que queremos enviar datos. El agente Zabbix intentará activamente enviar datos a todos nuestros proxies Zabbix o servidores Zabbix listados aquí, por lo que sólo debemos listar el que queremos usar.
 
 4. Reinicie su agente Zabbix ejecutando los siguientes comandos en la línea de comandos de Windows:
-
-`zabbix_agent2.exe --stop`
-`zabbix_agent2.exe --start`
+```bash
+zabbix_agent2.exe --stop
+zabbix_agent2.exe --start
+```
 
 5. A continuación, vaya a Configuración | Hosts y elimine los hosts descubiertos:
-
-`lar-book-disc-lnx `
-`lar-book-disc-win`
-
-
+```bash
+lar-book-disc-lnx
+lar-book-disc-win
+```
 Hacemos esto para evitar la duplicación de hosts.
 
 6. Ahora, navegue a Configuración | Descubrimiento.
@@ -366,16 +391,19 @@ Pasando al auto registro activo de agentes, veamos cómo podemos hacerlo desde n
 1. Empezaremos navegando a Configuración | Hosts y borrando `lar-book-lnx- agent-auto`.
 2. Para hacer el auto registro de agente activo a un proxy, tenemos que entrar en el CLI de nuestro host `lar-book-lnx-agent-auto`.
 3.Edite el archivo de configuración del agente Zabbix con el siguiente comando:
-
-`vim /etc/zabbix/zabbix_agent2.conf`
+```bash
+vim /etc/zabbix/zabbix_agent2.conf
+```
 
 4. Asegúrese de editar la siguiente línea a la dirección del proxy Zabbix en lugar de la dirección del servidor Zabbix:
-
-`ServerActive=10.16.16.160`
+```bash
+ServerActive=10.16.16.160
+```
 
 5. Reinicie el agente Zabbix:
-
-`systemctl restart zabbix-agent2`
+```bash
+systemctl restart zabbix-agent2
+```
 
 6. Ahora podemos ver nuestro host auto registrarse al proxy Zabbix en lugar de al servidor Zabbix:
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_018.jpg)
@@ -404,25 +432,29 @@ Podemos monitorizar nuestro proxy Zabbix con el propio proxy Zabbix para asegura
 
 1. Vamos a empezar por iniciar sesión en nuestro `lar-book-proxy-activo` Zabbix proxy CLI.
 2. Emita el siguiente comando para instalar el agente 2 de Zabbix para sistemas basados en RHEL:
-
-`dnf install zabbix-agent2`
-
+```bash
+dnf install zabbix-agent2
+```
 Para Ubuntu, ejecute este comando:
-
-`apt install zabbix-agent2`
+```bash
+apt install zabbix-agent2
+```
 
 3. Edite el archivo de configuración del agente Zabbix mediante el siguiente comando:
-
-`vim /etc/zabbix/zabbix_agent2.conf`
+```bash
+vim /etc/zabbix/zabbix_agent2.conf
+``
 
 4. Edite las siguientes líneas para que apunten hacia `localhost`:
-
-`Server=127.0.0.1`
-`ServerActive=127.0.0.1`
+```bash
+Server=127.0.0.1
+ServerActive=127.0.0.1
+```
 
 5. Además, asegúrese de añadir el nombre de host al archivo del agente de Zabbix:
-
-`Hostname=lar-book-proxy-active`
+```bash
+Hostname=lar-book-proxy-active
+```
 
 6. Ahora, inicia sesión en el frontend de Zabbix y navega a Configuración | Hosts.
 7. Haz clic en el botón azul Crear host en la esquina superior derecha y añade el siguiente host:
@@ -451,14 +483,15 @@ Ahora podemos ver las estadísticas de nuestro proxy Zabbix, tales como Número 
 También podemos monitorizar nuestro proxy Zabbix remotamente desde nuestro servidor Zabbix, así que veamos cómo funciona:
 
 1. Vamos a empezar por iniciar sesión en nuestro lar-book-proxy-active host CLI y editar el siguiente archivo:
-
-`vim /etc/zabbix/zabbix_agent2.conf`
+```bash
+vim /etc/zabbix/zabbix_agent2.conf
+```
 
 2. Edite las siguientes líneas para que coincidan con la dirección de su servidor Zabbix (cada nodo en un clúster HA):
-<code>:
+```bash
 Server=127.0.0.1,10.16.16.152
 ServerActive=127.0.0.1,10.16.16.152
-
+```
 
 
 
