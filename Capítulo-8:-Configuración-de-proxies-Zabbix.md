@@ -46,7 +46,7 @@ apt update
 
 Sistemas basados en RHEL:
 ```bash
-    dnf install zabbix-proxy-sqlite3
+dnf install zabbix-proxy-sqlite3
 ```
 
 Sistemas Ubuntu:
