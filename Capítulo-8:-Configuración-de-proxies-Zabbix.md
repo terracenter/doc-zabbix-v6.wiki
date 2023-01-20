@@ -492,11 +492,44 @@ vim /etc/zabbix/zabbix_agent2.conf
 Server=127.0.0.1,10.16.16.152
 ServerActive=127.0.0.1,10.16.16.152
 ```
+3.Además, edite el siguiente archivo:
+```bash
+vim /etc/zabbix/zabbix_proxy.conf
+```
 
+4.Edite la siguiente línea para que coincida con la dirección de su servidor Zabbix:
+```bash
+StatsAllowedIP=127.0.0.1,10.16.16.152
+```
 
+5. Ahora, navegue a la interfaz de Zabbix y vaya a Configuración | anfitriones _
+6. Haga clic en el botón azul Crear host en la esquina superior derecha y agregue el siguiente host
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_024.jpg)
 
+**Figura 8.24 – Configuración | Hosts, Crear página de host, lar-book-proxy-active_remotely**
 
+7.Antes al hacer clic en el botón azul Agregar , asegúrese de agregar las Plantillas correctas . Agregue las siguientes plantillas al host:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_025.jpg)
 
+Figura 8.25 – Configuración | Hosts, crear nueva página de host, pestaña Plantillas, lar-book-proxy-active_ de forma remota
+
+8. Ahora podemos hacer clic en el botón azul Agregar para crear el host.
+9. De vuelta en Configuración | Hosts , haga clic en su nuevo lar-book-proxy-active_remotelyhost.
+10. Vaya a Macros y agregue las siguientes dos macros:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_026.jpg)
+
+`Figura 8.26 – Configuración | Hosts, Editar página de host, pestaña Macros, lar-book-proxy-active_remotely`
+
+11. Ahora, haga clic en el botón azul Actualizar , y eso es todo para este host.
+12. Navegar a Supervisión | Últimos datos y verifique los elementos para este host, podemos ver los datos que ingresan:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_027.jpg)
+
+`Figura 8.27 – Monitoreo | Última página de datos para host lar-book-proxy-active_remotely`
+
+13. Monitoreo del proxy desde la interfaz de Zabbix
+14 Vamos a  Administración | cola _
+15. Utilice el menú desplegable para ir a la descripción general de la cola por proxy:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_028.jpg)
 
 
 
