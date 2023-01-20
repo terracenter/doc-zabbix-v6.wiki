@@ -30,34 +30,36 @@ También necesitarás un repositorio Zabbix para esta receta. Echa un vistazo al
 
 ## Cómo hacerlo...
 1. Empecemos por iniciar sesión en la interfaz de línea de comandos (CLI) de nuestro nuevo `host lar-book-proxy-passive`.
-2. Ahora, ejecute el siguiente comando para añadir el repositorio Zabbix para CentOS 8
-`rpm -Uvh https://repo.zabbix.com/zabbix/6.0/rhel/8/ x86_64/zabbix-release-6.0-1.el8.noarch.rpm`
-`dnf clean all`
+2. Ahora, ejecute el siguiente comando para añadir el repositorio Zabbix para CentOS 8:
+<code>:
+rpm -Uvh https://repo.zabbix.com/zabbix/6.0/rhel/8/ x86_64/zabbix-release-6.0-1.el8.noarch.rpm
+dnf clean all
 
 Para Ubuntu, ejecute este comando:
-
-`wget https://repo.zabbix.com/zabbix/6.0/ubuntu/pool/ main/z/zabbix-release/zabbix-release_6.0-1+ubuntu20.04_all.deb`
-`dpkg -i zabbix-release_6.0-1+ubuntu20.04_all.deb`
-`apt update`
+<code>:
+wget https://repo.zabbix.com/zabbix/6.0/ubuntu/pool/ main/z/zabbix-release/zabbix-release_6.0-1+ubuntu20.04_all.deb
+dpkg -i zabbix-release_6.0-1+ubuntu20.04_all.deb
+apt update
 
 3. Ahora, instale el proxy Zabbix ejecutando el siguiente comando.
 
 Sistemas basados en RHEL:
-
-`dnf install zabbix-proxy-sqlite3`
+dnf install zabbix-proxy-sqlite3
 
 Sistemas Ubuntu:
-
-`apt install zabbix-proxy-sqlite3`
+<code>:
+apt install zabbix-proxy-sqlite3
 
 **Consejo**
 En servidores basados en RHEL, no olvides poner Security-Enhanced Linux (SELinux) en permisivo o permitir el proxy Zabbix en SELinux para producción. Para entornos de laboratorio está bien poner SELinux en permisivo, pero en producción recomendaría dejarlo activado. Para sistemas Ubuntu, en un entorno de laboratorio, podemos desactivar AppArmor.
 
 4. Ahora, edita la configuración del proxy de Zabbix ejecutando el siguiente comando:
-`vim /etc/zabbix/zabbix_proxy.conf`
+<code>:
+vim /etc/zabbix/zabbix_proxy.conf
 
 5. Empecemos por configurar el modo proxy en el proxy pasivo. El modo será 1 en este proxy. En el proxy activo, será 0:
-`ProxyMode=1`
+<code>:
+ProxyMode=1
 
 6. Cambia la siguiente línea por la dirección de tu servidor Zabbix:
 `Server=10.16.16.152`
@@ -453,11 +455,10 @@ También podemos monitorizar nuestro proxy Zabbix remotamente desde nuestro serv
 `vim /etc/zabbix/zabbix_agent2.conf`
 
 2. Edite las siguientes líneas para que coincidan con la dirección de su servidor Zabbix (cada nodo en un clúster HA):
-
-<code>
+<code>:
 Server=127.0.0.1,10.16.16.152
 ServerActive=127.0.0.1,10.16.16.152
-<code>
+
 
 
 
