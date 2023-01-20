@@ -116,8 +116,8 @@ Necesitarás el host `lar-book-proxy-passive` para esta receta listo e instalado
 2. Vamos a añadir un nuevo proxy con el botón azul Crear proxy en la esquina superior derecha.
 
 3. Esto nos llevará a la página Crear proxy, donde rellenaremos la siguiente información:
-![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_002.jpg)
-`Figura 8.2 - Administración | Proxies, página Crear proxy, lar-book-proxy-passive`
+![`Figura 8.2 - Administración | Proxies, página Crear proxy, lar-book-proxy-passive`](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_002.jpg)
+
 
 4. Antes de pulsar el botón azul Añadir, echemos un vistazo a la pestaña Cifrado:
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_003.jpg)
