@@ -126,6 +126,17 @@ Mucha información valiosa se intercambia entre los servidores Zabbix y los prox
 6. Ahora, haga clic en el botón azul Añadir, que nos llevará de nuevo a nuestra página de resumen de proxy.
 7. La parte Última vez visto (edad) de su proxy recién añadido ahora debe mostrar un valor de tiempo, en lugar de Nunca:
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_004.jpg)
+Figura 8.4 - Página Administración | Proxies, Última visita (edad)
+
+### Cómo funciona...
+Añadir proxies no es la tarea más difícil después de que ya hemos hecho la parte de instalación. Después de los pasos que dimos en esta receta, estamos listos para empezar a monitorear con este proxy.
+
+El proxy que acabamos de agregar es un proxy pasivo. Estos proxies funcionan recibiendo configuración del servidor Zabbix, que el servidor Zabbix envía al proxy Zabbix en el puerto 10051:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_005.jpg)
+Figura 8.5 - Diagrama de la conexión proxy activa
+
+Una vez que el proxy pasivo sabe qué monitorizar, cada vez que el servidor Zabbix sondea en busca de datos, éstos se envían de vuelta en el mismo flujo TCP. Esto significa que la conexión siempre se inicia desde el lado del servidor Zabbix. Una vez configurado, el servidor Zabbix seguirá enviando cambios de configuración y seguirá sondeando para obtener nuevos datos.
+
 
 
 
