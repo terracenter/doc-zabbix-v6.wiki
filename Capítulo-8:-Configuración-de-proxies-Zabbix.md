@@ -35,15 +35,19 @@ También necesitarás un repositorio Zabbix para esta receta. Echa un vistazo al
 `dnf clean all`
 
 Para Ubuntu, ejecute este comando:
+
 `wget https://repo.zabbix.com/zabbix/6.0/ubuntu/pool/ main/z/zabbix-release/zabbix-release_6.0-1+ubuntu20.04_all.deb`
 `dpkg -i zabbix-release_6.0-1+ubuntu20.04_all.deb`
 `apt update`
 
 3. Ahora, instale el proxy Zabbix ejecutando el siguiente comando.
+
 Sistemas basados en RHEL:
+
 `dnf install zabbix-proxy-sqlite3`
 
 Sistemas Ubuntu:
+
 `apt install zabbix-proxy-sqlite3`
 
 **Consejo**
@@ -110,6 +114,7 @@ Necesitarás el host `lar-book-proxy-passive` para esta receta listo e instalado
 Figura 8.1 - Página Administración | Proxies, sin proxies pasivos
 
 2. Vamos a añadir un nuevo proxy con el botón azul Crear proxy en la esquina superior derecha.
+
 3. Esto nos llevará a la página Crear proxy, donde rellenaremos la siguiente información:
 ![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_002.jpg)
 Figura 8.2 - Administración | Proxies, página Crear proxy, lar-book-proxy-passive
