@@ -137,6 +137,52 @@ Figura 8.5 - Diagrama de la conexión proxy activa
 
 Una vez que el proxy pasivo sabe qué monitorizar, cada vez que el servidor Zabbix sondea en busca de datos, éstos se envían de vuelta en el mismo flujo TCP. Esto significa que la conexión siempre se inicia desde el lado del servidor Zabbix. Una vez configurado, el servidor Zabbix seguirá enviando cambios de configuración y seguirá sondeando para obtener nuevos datos.
 
+***
+## Trabajando con proxies Zabbix activos
+Ahora sabemos cómo instalar y añadir proxies. Vamos a configurar nuestro proxy activo, como hicimos con el proxy pasivo en la receta anterior, y ver cómo funciona.
+
+### Preparación
+Necesitarás el host `lar-book-proxy-active` para esta receta, listo e instalado con el proxy Zabbix. También usaremos nuestro servidor Zabbix en esta receta.
+
+### Cómo hacerlo...
+1. Vamos a empezar por iniciar sesión en nuestro frontend Zabbix y navegar a Administración | Proxies:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_006.jpg)
+Figura 8.6 - Página Administración | Proxies, sin proxies activos
+
+2. Nuestra página de Proxies es donde hacemos toda la configuración relacionada con los proxies.
+3. Vamos a añadir un nuevo proxy pulsando el botón azul Crear proxy en la esquina superior derecha.
+4. Esto nos llevará a la página Crear proxy, donde rellenaremos la siguiente información:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_007.jpg)
+Figura 8.7 - Administración | Proxies, Página Crear proxy, lar-book-proxy-active
+
+**Consejo**
+La dirección del Proxy es opcional para nuestro proxy activo. No es necesario añadirla para que el proxy Zabbix funcione, pero se recomienda para mantener las cosas claras. La adición de la dirección Proxy también funciona como una especie de lista blanca en este caso, ya que sólo la dirección IP en la lista se le permitirá conectarse.
+
+5. Antes de pulsar el botón azul Añadir, echemos un vistazo a la pestaña Cifrado:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_008.jpg)
+Figura 8.8 - Administración | Proxies, página Crear cifrado de proxy, lar-book-proxy-active
+
+6. Por defecto, No encryption está marcado aquí, lo que dejaremos así para esta receta.
+7. Ahora, haga clic en el botón azul Add, que nos llevará de vuelta a la página de resumen del proxy.
+8. Inicie sesión en la CLI y compruebe la configuración con el siguiente comando:
+`vim /etc/zabbix/zabbix_proxy.conf`
+
+9. Por defecto, la frecuencia con la que el proxy solicita cambios de configuración es de 3.600 segundos (es decir, 1 hora):
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_009.jpg)
+Figura 8.9 - Fichero de configuración del proxy Zabbix, ConfigFrequency
+
+**Sugerencia**
+Para proxies Zabbix activos, también es posible forzar al proxy Zabbix a solicitar datos de configuración al servidor Zabbix con `zabbix_proxy -R config_cache_reload`. Tenga en cuenta que esto no funcionará en un proxy Zabbix pasivo.
+
+10. La parte Last seen (age) de su proxy recién añadido debería mostrar ahora un valor de tiempo, en lugar de Never.
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_010.jpg)
+
+
+
+
+
+
+
 
 
 
