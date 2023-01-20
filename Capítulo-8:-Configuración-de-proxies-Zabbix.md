@@ -386,12 +386,70 @@ El descubrimiento con un proxy Zabbix funciona exactamente igual que el descubri
 Si quieres aprender más sobre el proceso de descubrimiento y registro automático, consulta el [Capítulo 7](Pendiente), Uso del descubrimiento para la creación automática, si aún no lo has hecho.
 
 ***
+## Monitorización de sus proxies Zabbix
+Muchos usuarios de Zabix o incluso usuarios de monitorización en general olvidan una parte muy importante de su monitorización. Se olvidan de monitorizar la infraestructura de monitorización. Quiero asegurarme de que cuando configure proxies Zabbix, también sepa cómo monitorizar la salud de estos proxies.
 
+Vamos a ver cómo hacerlo en esta receta.
 
+### Preparándonos
+Para esta receta, necesitaremos nuestro nuevo proxy `lar-book-proxy-active` Zabbix. También necesitaremos nuestro servidor Zabbix para monitorizar el proxy Zabbix.
 
+### Cómo hacerlo...
+Vamos a construir algo de monitorización en nuestro frontend de Zabbix, pero también comprobaremos las opciones de monitorización integradas para los proxies de Zabbix. Empecemos por construir el nuestro.
 
+#### Monitorización del proxy con Zabbix
+Podemos monitorizar nuestro proxy Zabbix con el propio proxy Zabbix para asegurarnos de que sabemos exactamente lo que está pasando:
 
+1. Vamos a empezar por iniciar sesión en nuestro `lar-book-proxy-activo` Zabbix proxy CLI.
+2. Emita el siguiente comando para instalar el agente 2 de Zabbix para sistemas basados en RHEL:
 
+`dnf install zabbix-agent2`
+
+Para Ubuntu, ejecute este comando:
+
+`apt install zabbix-agent2`
+
+3. Edite el archivo de configuración del agente Zabbix mediante el siguiente comando:
+
+`vim /etc/zabbix/zabbix_agent2.conf`
+
+4. Edite las siguientes líneas para que apunten hacia `localhost`:
+
+`Server=127.0.0.1`
+`ServerActive=127.0.0.1`
+
+5. Además, asegúrese de añadir el nombre de host al archivo del agente de Zabbix:
+
+`Hostname=lar-book-proxy-active`
+
+6. Ahora, inicia sesión en el frontend de Zabbix y navega a Configuración | Hosts.
+7. Haz clic en el botón azul Crear host en la esquina superior derecha y añade el siguiente host:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_020.jpg)
+
+`Figura 8.20 - Configuración | Hosts, página Crear host, lar-book-proxy-active`
+
+8. Tenga especial cuidado en el campo **Monitorizado por proxy** queremos monitorizar desde el proxy porque estamos haciendo comprobaciones internas de Zabbix, que necesitan ser manejadas por el demonio de Zabbix que recibió esta configuración.
+9. Antes de pulsar el botón azul **Añadir**, asegúrese de añadir las Plantillas. Añada las siguientes plantillas al host:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_021.jpg)
+
+`Figura 8.21 - Configuración | Hosts, página Crear host Pestaña de plantillas para el host lar-book-proxy-active`
+
+10. Ahora podemos pulsar el botón azul **Añadir **para crear el host.
+11. Ahora, vaya a **Monitorización **| **Últimos datos** y añada los siguientes filtros:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_022.jpg)
+
+`Figura 8.22 - Monitorización | Página de últimos datos con filtros, host lar-book-proxy-active`
+
+Ahora podemos ver las estadísticas de nuestro proxy Zabbix, tales como Número de valores procesados por segundo y Utilización de los procesos internos del sincronizador de configuración:
+![](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_023.jpg)
+
+`Figura 8.23 - Monitorización | Página de últimos datos con datos de nuestro proxy Zabbix`
+
+### Monitorizando el proxy remotamente desde nuestro servidor Zabbix
+También podemos monitorizar nuestro proxy Zabbix remotamente desde nuestro servidor Zabbix, así que veamos cómo funciona:
+
+1. Vamos a empezar por iniciar sesión en nuestro lar-book-proxy-active host CLI y editar el siguiente archivo:
+`vim /etc/zabbix/zabbix_agent2.conf`
 
 
 
