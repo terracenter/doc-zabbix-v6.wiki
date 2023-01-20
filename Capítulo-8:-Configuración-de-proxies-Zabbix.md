@@ -452,10 +452,10 @@ También podemos monitorizar nuestro proxy Zabbix remotamente desde nuestro serv
 
 `vim /etc/zabbix/zabbix_agent2.conf`
 
-1. Edite las siguientes líneas para que coincidan con la dirección de su servidor Zabbix (cada nodo en un clúster HA):
+2. Edite las siguientes líneas para que coincidan con la dirección de su servidor Zabbix (cada nodo en un clúster HA):
 
-`Server=127.0.0.1,10.16.16.152
-ServerActive=127.0.0.1,10.16.16.152`
+`Server=127.0.0.1,10.16.16.152`
+`ServerActive=127.0.0.1,10.16.16.152`
 
 
 
