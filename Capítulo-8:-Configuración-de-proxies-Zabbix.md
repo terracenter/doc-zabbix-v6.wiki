@@ -449,7 +449,13 @@ Ahora podemos ver las estadísticas de nuestro proxy Zabbix, tales como Número 
 También podemos monitorizar nuestro proxy Zabbix remotamente desde nuestro servidor Zabbix, así que veamos cómo funciona:
 
 1. Vamos a empezar por iniciar sesión en nuestro lar-book-proxy-active host CLI y editar el siguiente archivo:
+
 `vim /etc/zabbix/zabbix_agent2.conf`
+
+1. Edite las siguientes líneas para que coincidan con la dirección de su servidor Zabbix (cada nodo en un clúster HA):
+
+`Server=127.0.0.1,10.16.16.152
+ServerActive=127.0.0.1,10.16.16.152`
 
 
 
