@@ -132,7 +132,6 @@ Necesitarás el host `lar-book-proxy-passive` para esta receta listo e instalado
 [![Figura 8.1 - Página Administración | Proxies, sin proxies pasivos`](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_001.jpg "Figura 8.1 - Página Administración | Proxies, sin proxies pasivos`")](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_08_001.jpg "Figura 8.1 - Página Administración | Proxies, sin proxies pasivos`")
 Figura 8.1 - Página Administración | Proxies, sin proxies pasivos
 
-
 2. Vamos a añadir un nuevo proxy con el botón azul Crear proxy en la esquina superior derecha.
 
 3. Esto nos llevará a la página Crear proxy, donde rellenaremos la siguiente información:
