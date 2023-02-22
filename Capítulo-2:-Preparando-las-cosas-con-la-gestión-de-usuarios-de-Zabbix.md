@@ -342,3 +342,45 @@ Echa un vistazo a la documentación de Zabbix para obtener más información sob
 https://www.zabbix.com/documentation/current/en/manual/web_interface/frontend_sections/administration/authentication
 
 También es posible trabajar con un proveedor de identidad como Okta, OneLogin, o cualquier otro. Lo que significa que tus opciones no están limitadas a Azure AD, siempre y cuando soporte SAML puedes usarlo para autenticar contra tu servidor Zabbix.
+
+
+
+#### Trabajando con elementos dependientes
+Es hora de crear nuestro primer item dependiente. Usaré el host `lar-book-agent_centos` o nuestro (como se llama por defecto) servidor Zabbix, pero cualquier servidor de base de datos MySQL debería funcionar. Digamos que queremos solicitar algunas variables de nuestra base de datos MySQL en un gran lote. A continuación, podemos crear elementos dependientes en la parte superior del primer elemento para seguir procesando los datos:
+
+1. Empecemos creando el chequeo principal. Navegue a **Configuration** | **Hosts**, seleccione nuestro host, y luego hagamos clic en el botón **Create item**  para empezar a crear nuestro primer item nuevo. Queremos un ítem con las siguientes variables:
+![Figura 3.33 - Página de configuración de elementos de Zabbix, estado de la base de datos](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_033.jpg)
+<p>Figura 3.33 - Página de configuración de elementos de Zabbix, estado de la base de datos</p>
+Ahora, este elemento es una comprobación SSH que inicia sesión en nuestro servidor Zabbix utilizando SSH y luego ejecuta el código introducido en el campo Script ejecutado. Este código iniciará sesión en nuestra base de datos MariaDB e imprimirá el estado. Asegúrese de introducir sus credenciales correctamente.
+<br>
+<b>Consejo</b>
+En lugar de utilizar credenciales en texto plano en el comando MySQL, lo cual no es recomendable. Utilice macros en el campo Script ejecutado. De esta forma, puede utilizar el tipo de macro Texto secreto para asegurarse de que nadie pueda leer su contraseña desde el frontend.
+2. Antes de guardar este nuevo elemento, asegúrate de añadir también una etiqueta como ésta: 
+
+![Figura 3.34 - Página de configuración de elementos maestros de Zabbix, pestaña Etiquetas](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_034.jpg)
+<p>Figura 3.34 - Página de configuración de elementos maestros de Zabbix, pestaña Etiquetas</p>
+
+3. Ahora haga clic en el botón azul Add para guardar este nuevo elemento.
+
+4. De vuelta en la lista de ítems, hagamos click en el nombre de host de este host y luego en Macros. Cree una nueva macro `{$USERNAME}` y `{$PASSWORD}` con su nombre de usuario y contraseña SSH como valor.
+
+5. A continuación, vaya a **Monitoring** | **Latest data** y compruebe los datos de nuestra nueva comprobación. Debería haber una larga lista de valores MariaDB. Si es así, podemos continuar con nuestro siguiente paso de crear el elemento dependiente.
+
+6. Para crear el elemento dependiente, navegue a **Monitoring** | **Hosts**, seleccione nuestro host, y hagamos clic en el botón **Create item**. Queremos que este elemento obtenga las siguientes variables:
+
+![Figura 3.35 - Página de configuración de item de Zabbix, clientes MariaDB abortados](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_035.jpg)
+<p>Figura 3.35 - Página de configuración de items de Zabbix, clientes MariaDB abortados</p>
+
+7. Asegúrese de añadir la etiqueta, como sigue:
+![Figura 3.36 - Página de configuración de item dependientes de Zabbix, pestaña Etiquetas](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_036.jpg)
+<p>Figura 3.36 - Página de configuración de item dependientes de Zabbix, pestaña Etiquetas</p>
+8. Es muy importante añadir preprocesamiento a este item también, de lo contrario, simplemente obtendremos los mismos datos que nuestro elemento maestro. Por lo tanto, vamos a añadir lo siguiente:
+
+![Figura 3.37 - Página de preprocesamiento de item de Zabbix, clientes MariaDB abortados](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_037.jpg)
+<p>Figura 3.37 - Página de preprocesamiento de item de Zabbix, clientes MariaDB abortados</p>
+
+Con el preprocesamiento añadido, el resultado será el número de clientes abortados para nuestra instancia MariaDB:
+![Figura 3.38 - Página de últimos datos de Zabbix, clientes MariaDB abortados](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_038.jpg)
+<p>Figura 3.38 - Página de últimos datos de Zabbix, clientes MariaDB abortados</p>
+
+Como puede ver, utilizando un item dependiente, podemos utilizar información ya disponible de otros elementos de Zabbix y dividirlos en elementos dependientes.
