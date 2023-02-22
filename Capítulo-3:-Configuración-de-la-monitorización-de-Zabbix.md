@@ -128,6 +128,7 @@ systemctl restart zabbix-agent2
 6. En primer lugar, vamos a cambiar el nombre de nuestro host pasivo. Para ello, vaya a **Configuración** | **Hosts** en su frontend Zabbix y haga clic en el host que acabamos de crear. Cambia el **nombre del host** como sigue:
 ![Figura 3.5 - Página de configuración del host Zabbix lar-book-agent_passive](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_005.jpg)
 <p>Figura 3.5 - Página de configuración del host Zabbix lar-book-agent_passive</p>
+
 Hacemos esto porque para un agente Zabbix activo, el nombre de host en el archivo de configuración del agente Zabbix necesita coincidir con la configuración de nuestro host como se ve en el frontend de Zabbix.
 
 7. Haga clic en el botón azul **Actualizar** para guardar los cambios.
@@ -220,19 +221,21 @@ Esto es todo lo que necesitamos hacer en el lado del host Linux; ahora podemos i
 8. Asegúrese de añadir la plantilla out-of-the-box correcta como se muestra en la siguiente captura de pantalla:
 ![Figura 3.12 - Añadir la plantilla Linux SNMP al host](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_012.jpg)
 <p>Figura 3.12 - Añadir la plantilla Linux SNMP al host</p>
+
 <em>**Consejo**</em>
 Al actualizar desde una versión anterior de Zabbix a Zabbix 6, no obtendrás todas las nuevas plantillas out-of-the-box. Si crees que te faltan algunas plantillas, puedes descargarlas en el repositorio Git de Zabbix: https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates.
 
 9. Estamos utilizando algunas macros en nuestra configuración aquí para el nombre de usuario y contraseña. Podemos utilizar estas macros para añadir un montón de hosts con las mismas credenciales. Esto es muy útil, por ejemplo, si tienes un montón de switches con las mismas credenciales SNMPv3.
 
 Rellenemos las macros en **Administración** | **General** y utilicemos el desplegable para seleccionar **Macros**. Rellena las macros así:
+
 ![Figura 3.13 - Página de macros globales de Zabbix con macros SNMP](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_013.jpg)
 <p>Figura 3.13 - Página de macros globales de Zabbix con macros SNMP</p>
 
 <em>**Consejo**</em>
 Una característica interesante en Zabbix 6 es la posibilidad de ocultar macros en el frontend utilizando el tipo de macro Texto secreto. Hay que tener en cuenta que las macros de tipo Secret text siguen sin estar encriptadas en la base de datos de Zabbix, y para macros totalmente encriptadas necesitaríamos algo como HashiCorp Vault. Consulta la documentación para más información: https://www.zabbix.com/documentation/current/en/manual/config/secrets.
 
-Usa el desplegable para cambiar `{$SNMPV3_AUTH}` y `{$SNMPV3_PRIV}` a Secret text:
+10. Usa el desplegable para cambiar `{$SNMPV3_AUTH}` y `{$SNMPV3_PRIV}` a Secret text:
 <p align="center" >
 	<img src="" width="auto">
 	Figura 3.14 - Texto secreto de Zabbix utilizado para ocultar datos sensibles (autenticación)
