@@ -750,5 +750,33 @@ Por ejemplo, es utilizado por algunas empresas que escriben su propio software p
 
 ------------
 
+## Trabajar con elementos calculados y dependientes
+Los elementos calculados y dependientes se utilizan en Zabbix para producir valores adicionales a partir de valores existentes. A veces, ya hemos recogido un valor y necesitamos hacer algo más con los valores creados por ese elemento. Podemos hacer exactamente eso utilizando elementos calculados y dependientes.
 
+### Preparándonos
+Para trabajar con elementos calculados y elementos dependientes, vamos a necesitar el servidor Zabbix y los hosts monitorizados de las recetas anteriores. Añadiremos los ítems en el host l`ar-book-agent_passive` y en nuestro host servidor Zabbix (o cualquier servidor MySQL), así que ya tenemos algunos ítems disponibles para calcular y hacer dependientes.
+
+### Cómo hacerlo...
+Veamos cómo podemos ampliar nuestros items empezando por los items calculados.
+
+### Trabajando con ítems calculados
+1. Naveguemos hasta la configuración de nuestro host yendo a **Configuration** | **Hosts** y pulsando sobre los **ítems** de nuestro `host lar-book-agent_passive`. En el campo de filtro llamado Nombre, introduzca `memory` y obtendrá la siguiente salida:
+![Figura 3.29 - Página de elementos de Zabbix para el host lar-book-agent_passive](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_029.jpg)
+<p>Figura 3.29 - Página de elementos de Zabbix para el host lar-book-agent_passive</p>
+
+2. Lo que vamos a hacer ahora es crear un item calculado que nos mostrará la utilización media de memoria durante un periodo de 15 minutos. Podemos usar este valor para determinar cuán ocupado estuvo nuestro host durante ese período, sin tener que mirar los gráficos.
+
+3. Hagamos clic en el botón Create item y comencemos a crear nuestro nuevo item calculado. Queremos que nuestro elemento tenga los siguientes valores:
+![Figura 3.30 - Página de configuración de elementos de Zabbix, memoria media utilizada](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_030.jpg)
+<p>Figura 3.30 - Página de configuración de elementos de Zabbix, memoria media utilizada</p>
+
+4. Asegúrese de navegar también a la pestaña Etiquetas y añadir una etiqueta que utilizaremos más tarde para filtrar:
+![Figura 3.31 - Pestaña Etiquetas de elementos calculados](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_031.jpg)
+<p>Figura 3.31 - Pestaña Etiquetas de elementos calculados</p>
+
+5. Ahora si vamos a nuestra página **Monitoring** | **Hosts** y seleccionamos **Latest data**, podemos comprobar nuestro valor. Asegúrese de filtrar en el campo Nombre para la **memory**, para que veamos los valores correctos:
+![Figura 3.32 - Última página de datos de Zabbix para el host lar-book-agent_passive, elementos de memoria](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_032.jpg)
+<p>Figura 3.32 - Última página de datos de Zabbix para el host lar-book-agent_passive, elementos de memoria</p>
+
+6. Ahora podemos ver claramente que estamos calculando la media de 15 minutos de la utilización de memoria en nuestro elemento recién creado.
 
