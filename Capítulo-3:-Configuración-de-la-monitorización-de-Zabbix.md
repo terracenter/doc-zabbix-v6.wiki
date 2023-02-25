@@ -139,7 +139,7 @@ systemctl restart zabbix-agent2
 
 Hacemos esto porque para un agente Zabbix activo, el nombre de host en el archivo de configuración del agente Zabbix necesita coincidir con la configuración de nuestro host como se ve en el frontend de Zabbix.
 
-7. Haga clic en el botón azul **Actualizar** para guardar los cambios.
+7. Haga clic en el botón azul **Update** para guardar los cambios.
 8. Vaya a **Configuration** | **Hosts** en su frontend Zabbix y haga clic en **Crear** host en la esquina superior derecha.
 9. Ahora vamos a crear el host de la siguiente manera:
 ![Figura 3.6 - Página de configuración de host Zabbix para el host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_006.jpg)
@@ -254,7 +254,7 @@ Una característica interesante en Zabbix 6 es la posibilidad de ocultar macros 
 	Figura 3.14 - Texto secreto de Zabbix utilizado para ocultar datos sensibles (autenticación)
 </p>
 
-11. Ahora, después de aplicar estos cambios haciendo clic en Actualizar, deberíamos ser capaces de monitorizar nuestro servidor Linux a través de SNMPv3. Vayamos a **Monitoring** | **Hosts** y comprobemos la página **Latest data** de nuestro nuevo host:
+11. Ahora, después de aplicar estos cambios haciendo clic en Update, deberíamos ser capaces de monitorizar nuestro servidor Linux a través de SNMPv3. Vayamos a **Monitoring** | **Hosts** y comprobemos la página **Latest data** de nuestro nuevo host:
 
 ![Figura 3.15 - SNMP Lasta data para el host lar-book-agent_snmp](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_014.jpg)
 <p>Figura 3.15 - SNMP Lasta data para el host lar-book-agent_snmp</p>
@@ -315,10 +315,12 @@ Vamos a crear un nuevo elemento con los siguientes valores, y después de hacerl
 <p>Figura 3.18 - Página de configuración de elementos de Zabbix para la comprobación del puerto 22 en el host lar-book-agent_simple</p>
 
 4. Asegúrate de añadir también una etiqueta al ítem, ya que la necesitamos en varios lugares para filtrar y encontrar nuestro ítem cuando trabajemos con Zabbix. Configúralo así:
+
 ![Figura 3.19 - Puerto SSH de Zabbix, pestaña Etiqueta](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_019.jpg)
 <p>Figura 3.19 - Puerto SSH de Zabbix, pestaña Etiqueta</p>
 
-<em>**Nota importante**</em>
+**Nota importante**
+
 Aquí estamos añadiendo el elemento clave `net.tcp.services[ssh,,22]`. El puerto en este caso es opcional, ya que podemos especificar el servicio SSH con un puerto diferente si queremos.
 
 5. Ahora deberíamos ser capaces de ver si nuestro servidor está aceptando conexiones SSH en el puerto 22 en nuestra pantalla de Latest data. Navegue a **Monitoring** | **Hosts** y compruebe en la pantalla **Latest data** nuestro nuevo valor:
@@ -330,7 +332,7 @@ Aquí estamos añadiendo el elemento clave `net.tcp.services[ssh,,22]`. El puert
 ![Figura 3.21 - Host lar-book-agent_simple, ventana de asignación de valores](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_021.jpg)
 <p>Figura 3.21 - Host lar-book-agent_simple, ventana de asignación de valores</p>
 
-8. Pulse el botón azul Añadir y pulse el botón azul Actualizar.
+8. Pulse el botón azul Añadir y pulse el botón azul Update.
 
 9. A continuación, de vuelta a la lista completa de **Configuration** | **Hosts**, navegue hasta nuestro `host lar-book-agent_simple` y pulse sobre Elementos para este host.
 
@@ -468,12 +470,14 @@ chown zabbix:zabbix /usr/lib/zabbix/externalscripts/test_external
 4. Ahora estamos listos para ir a nuestro host para crear un nuevo elemento. Vaya a **Configuration** | **Hosts**, seleccione nuestro host,** lar-book-centos**, y haga clic en el botón **Create item**. Queremos que este item obtenga las siguientes variables:
 ![Figura 3.41 - Página de configuración de elementos de Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_041.jpg)
 <p>Figura 3.41 - Página de configuración de elementos de Zabbix</p>
+
 5. Después de añadir este nuevo elemento, naveguemos a **Monitoring** | **Hosts** y comprobemos la página **Latest data** para nuestro host. Deberíamos obtener nuestra variable Test devuelta por nuestro script como Último valor en Zabbix, como se muestra en la siguiente captura de pantalla:
+
 ![Figura 3.42 - Página de últimos datos de Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_042.jpg)
 <p>Figura 3.42 - Página de últimos datos de Zabbix</p>
-<p>
+
 **Sugerencia**
-</p>
+
 Utilice las macros del frontend como variables para enviar datos desde su frontend a sus scripts. Puede automatizar aún más sus comprobaciones con esto para mejorar sus comprobaciones externas.
 
 ### Cómo funciona...
