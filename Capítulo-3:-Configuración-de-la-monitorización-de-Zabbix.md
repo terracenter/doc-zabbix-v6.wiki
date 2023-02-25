@@ -82,25 +82,29 @@ systemctl restart zabbix-agent2
 6. Vaya a Configuración | Hosts en su frontend Zabbix y haga clic en Crear host en la esquina superior derecha.
 
 7. Para crear este host en nuestro servidor Zabbix, tenemos que rellenar los valores como se ve en la siguiente captura de pantalla
-
 ![Figura 3.1 - Página de creación de host Zabbix para el host lar-book-agent  ](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_001.jpg)
 <p>Figura 3.1 - Página de creación de host Zabbix para el host lar-book-agent</p>
-<em>**Es importante añadir lo siguiente**</em>
-- **Nombre del Host**: Para identificar este host
-- **Grupos**: Para agrupar hosts de forma lógica
-- **Interfaces**: Para supervisar este host en una interfaz específica. Sin interfaz no hay comunicación. Es posible tener un host sin interfaz en Zabbix 6, si no lo necesitamos. En el caso de un host monitorizado por un agente Zabbix, necesitamos una interfaz de agente.
+
+**Es importante añadir lo siguiente**
+
+* Nombre del Host: Para identificar este host
+* Grupos: Para agrupar hosts de forma lógica
+* Interfaces: Para supervisar este host en una interfaz específica. Sin interfaz no hay comunicación. Es posible tener un host sin interfaz en Zabbix 6, si no lo necesitamos. En el caso de un host monitorizado por un agente Zabbix, necesitamos una interfaz de agente.
 
 8. Asegúrese de añadir la dirección IP correcta a la configuración de la interfaz del agente.
 
 9. También es importante añadir una plantilla a este host, que con Zabbix 6 debe hacerse en la misma pestaña. Como se trata de un servidor Linux monitorizado por un agente Zabbix, vamos a añadir la plantilla out-of-the-box correcta, como se muestra en la siguiente captura de pantalla:
 ![Figura 3.2 - Página de plantilla de host Zabbix para el host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_002.jpg)
 <p>Figura 3.2 - Página de plantilla de host Zabbix para el host lar-book-agent</p>
+
 10. Pulsa el botón azul Añadir y habrás terminado de crear este host agente. Ahora que tienes este host, asegúrate de que el icono ZBX se vuelve verde, indicando que este host está activo y siendo monitorizado por el agente pasivo de Zabbix:
 ![Figura 3.3 - Página de configuración de hosts de Zabbix, host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_003.jpg)
 <p>Figura 3.3 - Página de configuración de hosts de Zabbix, host lar-book-agent</p>
-11. Como hemos configurado nuestro host y añadido una plantilla con ítems, ahora podemos ver los valores recibidos en los ítems para este host yendo a **Monitorización** | **Hosts** y marcando el botón **Últimos datos**. Tenga en cuenta que los valores pueden tardar un poco en aparecer:
-![Figura 3.4 - Página de últimos datos de Zabbix para el host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_004.jpg)
-<p>Figura 3.4 - Página de últimos datos de Zabbix para el host lar-book-agent</p>
+
+11. Como hemos configurado nuestro host y añadido una plantilla con ítems, ahora podemos ver los valores recibidos en los ítems para este host yendo a **Monitoring** | **Hosts** y marcando el botón **Latest data**. Tenga en cuenta que los valores pueden tardar un poco en aparecer:
+
+![Figura 3.4 - Página de Latest data de Zabbix para el host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_004.jpg)
+<p>Figura 3.4 - Página de Latest data de Zabbix para el host lar-book-agent</p>
 
 ------------
 ### Usando un agente Zabbix en modo activo
@@ -136,9 +140,10 @@ Hacemos esto porque para un agente Zabbix activo, el nombre de host en el archiv
 9. Ahora vamos a crear el host de la siguiente manera:
 ![Figura 3.6 - Página de configuración de host Zabbix para el host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_006.jpg)
 <p>Figura 3.6 - Página de configuración de host Zabbix para el host lar-book-agent</p>10. Además, asegúrese de añadir la plantilla correcta, llamada `Linux por el agente de Zabbix activo`:
+
 ![ Figura 3.7 - Página de plantilla de host Zabbix para el host lar-book-agent ](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_007.jpg)
 <p> Figura 3.7 - Página de plantilla de host Zabbix para el host lar-book-agent </p>
-Tenga en cuenta que el icono ZBX no se pondrá verde para un agente activo. Pero cuando navegamos a Monitorización | Hosts y comprobamos Últimos datos, podemos ver nuestros datos activos entrando.
+Tenga en cuenta que el icono ZBX no se pondrá verde para un agente activo. Pero cuando navegamos a **Monitoring** | **Hosts** y comprobamos **Latest data**, podemos ver nuestros datos activos entrando.
 
 <em>**Consejo**</em>
 Como se habrá dado cuenta hace un momento, un agente Zabbix puede funcionar en modo pasivo y activo al mismo tiempo. Tenga esto en cuenta cuando cree sus propias plantillas de agente Zabbix, ya que a veces puede querer combinar los tipos de comprobación.
@@ -241,9 +246,9 @@ Una característica interesante en Zabbix 6 es la posibilidad de ocultar macros 
 	Figura 3.14 - Texto secreto de Zabbix utilizado para ocultar datos sensibles (autenticación)
 </p>
 
-11. Ahora, después de aplicar estos cambios haciendo clic en Actualizar, deberíamos ser capaces de monitorizar nuestro servidor Linux a través de SNMPv3. Vayamos a **Monitorización** | **Hosts** y comprobemos la página Últimos datos de nuestro nuevo host:
-![Figura 3.15 - SNMP Últimos datos para el host lar-book-agent_snmp](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_014.jpg)
-<p>Figura 3.15 - SNMP Últimos datos para el host lar-book-agent_snmp</p>
+11. Ahora, después de aplicar estos cambios haciendo clic en Actualizar, deberíamos ser capaces de monitorizar nuestro servidor Linux a través de SNMPv3. Vayamos a **Monitoring** | **Hosts** y comprobemos la página **Latest data** de nuestro nuevo host:
+![Figura 3.15 - SNMP Lasta data para el host lar-book-agent_snmp](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_014.jpg)
+<p>Figura 3.15 - SNMP Lasta data para el host lar-book-agent_snmp</p>
 
 Tenga en cuenta que sus datos pueden tardar algún tiempo en aparecer aquí.
 
@@ -275,7 +280,7 @@ Si sondeamos ese OID con la herramienta SnmpWalk CLI o con nuestro servidor Zabb
 Eso incluye nuestro OID `1.3.6.1.4.1.2021.4.6.0` con el valor que contiene nuestra memoria libre. Así es como se construye SNMP, como un árbol.
 
 ------------
-## Creación de comprobaciones sencillas de Zabbix y el atrapador de Zabbix
+## Creación de comprobaciones sencillas de Zabbix y el trap de Zabbix
 En esta receta, vamos a repasar dos comprobaciones que pueden ayudarte a construir algunas configuraciones más personalizadas. Las comprobaciones simples de Zabbix te proporcionan una forma sencilla de monitorizar algunos datos específicos. El Zabbix trapper se combina con el Zabbix sender para obtener datos de tus hosts en el servidor, permitiendo algunas opciones de scripting. Vamos a empezar.
 
 ### Preparación
@@ -306,7 +311,7 @@ Vamos a crear un nuevo elemento con los siguientes valores, y después de hacerl
 <em>**Nota importante**</em>
 Aquí estamos añadiendo el elemento clave `net.tcp.services[ssh,,22]`. El puerto en este caso es opcional, ya que podemos especificar el servicio SSH con un puerto diferente si queremos.
 
-5. Ahora deberíamos ser capaces de ver si nuestro servidor está aceptando conexiones SSH en el puerto 22 en nuestra pantalla de Últimos datos. Navegue a Monitorización | Hosts y compruebe en la pantalla Últimos datos nuestro nuevo valor:
+5. Ahora deberíamos ser capaces de ver si nuestro servidor está aceptando conexiones SSH en el puerto 22 en nuestra pantalla de Latest data. Navegue a **Monitoring** | **Hosts** y compruebe en la pantalla **Latest data** nuestro nuevo valor:
 ![Figura 3.20 - Zabbix Última página de datos para el host lar-book-agent_simple, elemento puerto 22 comprobado](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_020.jpg)
 <p>Figura 3.20 - Zabbix Última página de datos para el host lar-book-agent_simple, elemento puerto 22 comprobado</p>
 
@@ -327,7 +332,7 @@ Eso es todo lo que hay que hacer para crear tus comprobaciones simples en Zabbix
 ![Figura 3.23 - Última página de datos de nuestro elemento de comprobación del puerto 22](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_023.jpg)
 <p>Figura 3.23 - Última página de datos de nuestro elemento de comprobación del puerto 22</p>
 
-Como puede ver, hay un valor legible por humanos que ahora muestra Arriba o Abajo, lo que nos da una entrada legible por humanos, que es más fácil de entender. Ahora pasemos al elemento atrapador de Zabbix.
+Como puede ver, hay un valor legible por humanos que ahora muestra Arriba o Abajo, lo que nos da una entrada legible por humanos, que es más fácil de entender. Ahora pasemos al elemento trap de Zabbix.
 #### Creación de un trapper
 Podemos hacer algunas cosas interesantes con los elementos trapper de Zabbix una vez que tengamos configuraciones más avanzadas. Pero por ahora, vamos a crear un elemento en nuestro host `lar-book-agent_simple`:
 1. Ve a **Configuration** | **Hosts** y haz click en el host, luego ve a **Items**. Queremos crear un nuevo elemento aquí de nuevo haciendo clic en el botón Crear elemento.
@@ -355,7 +360,7 @@ zabbix_sender -z 10.16.16.152 -s "lar-book-agent_simple" -k trap -o "Let's test 
 ```
 Ahora deberíamos ser capaces de ver si nuestro host monitorizado ha enviado el trap de Zabbix y el servidor de Zabbix ha recibido este trap para su procesamiento.
 
-5. Navegue a **Monitoring** | **Hosts** y compruebe en la pantalla Últimos datos nuestro nuevo valor:
+5. Navegue a **Monitoring** | **Hosts** y compruebe en la pantalla Latest data nuestro nuevo valor:
 ![Figura 3.26 - Última página de datos de Zabbix para el host lar-book-agent_simple, elemento receptor de trampas](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_026.jpg)
 <p>Figura 3.26 - Última página de datos de Zabbix para el host lar-book-agent_simple, elemento receptor de trampas</p>
 
@@ -376,161 +381,6 @@ Necesitaremos un servidor Zabbix capaz de realizar monitorización, con los sigu
 - Un servidor MariaDB para monitorizar
 
 Utilizaré el mismo servidor que usamos en el capítulo anterior, pero cualquier servidor Zabbix puede servir.
-
-## Configuración de la monitorización del agente 2 de Zabbix
-A partir del lanzamiento de Zabbix 5, Zabbix también inició oficialmente el soporte para el nuevo agente Zabbix 2. Zabbix agente 2 trae algunas mejoras importantes e incluso está escrito en otro lenguaje de codificación, que es Golang en lugar de C.  En esta receta, vamos a explorar cómo trabajar con Zabbix agente 2 y explorar algunas de las nuevas características introducidas por ella.
-
-### Preparándonos
-Para empezar con el agente 2 de Zabbix, todo lo que necesitamos hacer es instalarlo en un host que queramos monitorizar. Asegúrate de que tienes un host vacío basado en Red Hat Enterprise Linux (RHEL) o Ubuntu Linux listo para monitorizar.
-
-### Cómo hacerlo...
-Vamos a ver cómo instalar Zabbix agente 2 y luego pasar a trabajar realmente con él.
-
-#### Instalando el agente 2 de Zabbix
-Comencemos instalando el agente 2 de Zabbix en el host Linux que queremos monitorizar. Os mostraré cómo hacer los pasos tanto en sistemas RHEL como Ubuntu:
-
-1. Ejecuta el siguiente comando para añadir el repositorio:
-Para sistemas basados en RHEL:
-```bash
-rpm -Uvh https://repo.zabbix.com/zabbix/6.0/rhel/8/x86_64/zabbix-release-6.0-1.el8.noarch.rpm
-```
-Para sistemas Ubuntu:
-```bash
-wget https://repo.zabbix.com/zabbix/6.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_6.0-1+ubuntu20.04_all.deb
-dpkg -i zabbix-release_6.0-1+ubuntu20.04_all.deb
-```
-2. A continuación, ejecute el siguiente comando para instalar el agente 2 de Zabbix:
-Para sistemas basados en RHEL:
-```bash
-dnf -y install zabbix-agent2
-```
-Para sistemas Ubuntu:
-```bash
-apt install zabbix-agent2
-```
-Enhorabuena, el agente 2 de Zabbix ya está instalado y listo para usar.
-
-<em>**Nota importante**</em>
-Cuando añadas nuevos repositorios a tu sistema, consulta siempre la página de descargas de Zabbix. Aquí podemos encontrar el repositorio actualizado adecuado para nuestro sistema:
-https://www.zabbix.com/download
-
-#### Uso de un agente Zabbix en modo pasivo
-Empecemos construyendo un agente Zabbix con comprobaciones pasivas:
-
-1. Después de instalar el agente 2 de Zabbix, vamos a abrir el fichero de configuración del agente Zabbix para editarlo:
-```bash
-vim /etc/zabbix/zabbix_agent2.conf
-```
-En este archivo, editamos todos los valores de configuración del agente Zabbix que podríamos necesitar desde el lado del servidor.
-
-3. Empecemos por editar los siguientes parámetros
-```bash
-Server=127.0.0.1
-Hostname=Zabbix server
-```
-3. Cambie el valor de Server por la IP del servidor Zabbix que monitorizará este agente pasivo. Cambiar el valor de Hostname por el nombre de host del servidor monitorizado. Podemos obtener la dirección IP de nuestro servidor con el siguiente comando:
-```bash
-ip addr
-```
-
-4.  Ahora reinicie el proceso del agente 2 de Zabbix:
-```bash
-systemctl enable zabbix-agent2
-systemctl restart zabbix-agent2
-```
-5. A continuación, vaya al frontend de su servidor Zabbix y añada este host para su monitorización.
-
-6. Vaya a Configuración | Hosts en su frontend Zabbix y haga clic en Crear host en la esquina superior derecha.
-
-7. Para crear este host en nuestro servidor Zabbix, tenemos que rellenar los valores como se ve en la siguiente captura de pantalla
-
-![Figura 3.1 - Página de creación de host Zabbix para el host lar-book-agent  ](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_001.jpg)
-<p>Figura 3.1 - Página de creación de host Zabbix para el host lar-book-agent</p>
-<em>**Es importante añadir lo siguiente**</em>
-- **Nombre del Host**: Para identificar este host
-- **Grupos**: Para agrupar hosts de forma lógica
-- **Interfaces**: Para supervisar este host en una interfaz específica. Sin interfaz no hay comunicación. Es posible tener un host sin interfaz en Zabbix 6, si no lo necesitamos. En el caso de un host monitorizado por un agente Zabbix, necesitamos una interfaz de agente.
-
-8. Asegúrese de añadir la dirección IP correcta a la configuración de la interfaz del agente.
-
-9. También es importante añadir una plantilla a este host, que con Zabbix 6 debe hacerse en la misma pestaña. Como se trata de un servidor Linux monitorizado por un agente Zabbix, vamos a añadir la plantilla out-of-the-box correcta, como se muestra en la siguiente captura de pantalla:
-![Figura 3.2 - Página de plantilla de host Zabbix para el host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_002.jpg)
-<p>Figura 3.2 - Página de plantilla de host Zabbix para el host lar-book-agent</p>
-10. Pulsa el botón azul Añadir y habrás terminado de crear este host agente. Ahora que tienes este host, asegúrate de que el icono ZBX se vuelve verde, indicando que este host está activo y siendo monitorizado por el agente pasivo de Zabbix:
-![Figura 3.3 - Página de configuración de hosts de Zabbix, host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_003.jpg)
-<p>Figura 3.3 - Página de configuración de hosts de Zabbix, host lar-book-agent</p>
-11. Como hemos configurado nuestro host y añadido una plantilla con ítems, ahora podemos ver los valores recibidos en los ítems para este host yendo a **Monitorización** | **Hosts** y marcando el botón **Últimos datos**. Tenga en cuenta que los valores pueden tardar un poco en aparecer:
-![Figura 3.4 - Página de últimos datos de Zabbix para el host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_004.jpg)
-<p>Figura 3.4 - Página de últimos datos de Zabbix para el host lar-book-agent</p>
-
-------------
-### Usando un agente Zabbix en modo activo
-Ahora vamos a ver cómo configurar el agente Zabbix con comprobaciones activas. Necesitamos cambiar algunos valores en el lado del host del servidor Linux monitorizado:
-1. Comience ejecutando el siguiente comando:
-```bash
-vim /etc/zabbix/zabbix_agent2.conf
-```
-2. Ahora vamos a editar el siguiente valor para cambiar este host a un agente activo:
-```bash
-ServerActive=127.0.0.1
-```
-3. Cambia el valor de **ServerActive** por la IP del servidor Zabbix que monitorizará este agente pasivo y cambia también el valor de **Hostname** por **lar-book-agent**:
-```bash
-Hostname=lar-book-agent
-```
-<em>**Nota importante**</em>
-Ten en cuenta que si estás trabajando con múltiples servidores Zabbix o proxies Zabbix, por ejemplo cuando estás ejecutando el servidor Zabbix en alta disponibilidad, necesitas rellenar todas las direcciones IP de los servidores Zabbix o proxies Zabbix en el parámetro **ServerActive**. Los nodos de **Alta Disponibilidad (HA)** están delimitados por un punto y coma (;) y las diferentes IPs del entorno Zabbix por una coma (,).
-
-4. Ahora reinicia el proceso del agente 2 de Zabbix
-```bash
-systemctl restart zabbix-agent2
-```
-5. A continuación, vaya al frontend de su servidor Zabbix y vamos a añadir otro host con una plantilla para hacer comprobaciones activas en lugar de pasivas.
-6. En primer lugar, vamos a cambiar el nombre de nuestro host pasivo. Para ello, vaya a **Configuración** | **Hosts** en su frontend Zabbix y haga clic en el host que acabamos de crear. Cambia el **nombre del host** como sigue:
-![Figura 3.5 - Página de configuración del host Zabbix lar-book-agent_passive](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_005.jpg)
-<p>Figura 3.5 - Página de configuración del host Zabbix lar-book-agent_passive</p>
-
-Hacemos esto porque para un agente Zabbix activo, el nombre de host en el archivo de configuración del agente Zabbix necesita coincidir con la configuración de nuestro host como se ve en el frontend de Zabbix.
-
-7. Haga clic en el botón azul **Actualizar** para guardar los cambios.
-8. Vaya a **Configuración** | **Hosts** en su frontend Zabbix y haga clic en **Crear** host en la esquina superior derecha.
-9. Ahora vamos a crear el host de la siguiente manera:
-![Figura 3.6 - Página de configuración de host Zabbix para el host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_006.jpg)
-<p>Figura 3.6 - Página de configuración de host Zabbix para el host lar-book-agent</p>10. Además, asegúrese de añadir la plantilla correcta, llamada `Linux por el agente de Zabbix activo`:
-![ Figura 3.7 - Página de plantilla de host Zabbix para el host lar-book-agent ](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_007.jpg)
-<p> Figura 3.7 - Página de plantilla de host Zabbix para el host lar-book-agent </p>
-Tenga en cuenta que el icono ZBX no se pondrá verde para un agente activo. Pero cuando navegamos a Monitorización | Hosts y comprobamos Últimos datos, podemos ver nuestros datos activos entrando.
-
-<em>**Consejo**</em>
-Como se habrá dado cuenta hace un momento, un agente Zabbix puede funcionar en modo pasivo y activo al mismo tiempo. Tenga esto en cuenta cuando cree sus propias plantillas de agente Zabbix, ya que a veces puede querer combinar los tipos de comprobación.
-
-## Cómo funciona...
-Ahora que ya hemos configurado nuestros agentes Zabbix y sabemos cómo deben estar configurados, vamos a ver cómo funcionan los diferentes modos.
-
-### Agente pasivo
-El **agente pasivo** funciona recogiendo datos de nuestro host con el agente Zabbix. Cada vez que un elemento de nuestro host alcanza su intervalo de actualización, el servidor Zabbix pregunta al agente Zabbix cuál es el valor actual:
-![Figura 3.8 - Diagrama de comunicación entre el servidor y el agente pasivo](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_008.jpg)
-<p>Figura 3.8 - Diagrama de comunicación entre el servidor y el agente pasivo</p>
-
-Los agentes pasivos son geniales cuando se trabaja en entornos en los que se quiere mantener la comunicación iniciada desde el lado del servidor Zabbix o del proxy Zabbix, por ejemplo, cuando hay un cortafuegos que sólo permite el tráfico saliente, visto desde el lado del servidor Zabbix o del proxy.
-
-### Agente activo
-El agente activo funciona enviando datos desde el agente Zabbix a un servidor Zabbix o proxy Zabbix. Cada vez que un elemento de nuestro agente alcance su intervalo de actualización, el agente enviará el valor a nuestro servidor.
-![Figura 3.9 - Diagrama de comunicación entre el servidor y el agente activo](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_009.jpg)
-<p>Figura 3.9 - Diagrama de comunicación entre el servidor y el agente activo</p>
-
-El agente activo es genial cuando se trabaja con un entorno en el que hay un cortafuegos que sólo acepta conexiones salientes, como se ve desde el lado del agente de Zabbix. Este es el caso en muchos entornos, y puede mitigar una de las principales preocupaciones de seguridad que se asocia principalmente con la monitorización de hosts.
-
-Por otro lado, el agente Zabbix trabajando en modo activo también puede ser mucho más eficiente. La mayor parte de la carga que viene de obtener datos a su servidor Zabbix está ahora en el lado del agente Zabbix. Debido a que hay más agentes Zabbix que servidores Zabbix o proxies, descargar la carga de esta manera es una gran idea.
-
-Como hemos mencionado, podemos utilizar ambos tipos de comprobaciones al mismo tiempo, dándonos la libertad de configurar cada tipo de comprobación que podamos necesitar. Nuestra configuración se vería así:
-![Figura 3.10 - Diagrama de comunicación entre el servidor y los dos tipos de agentes](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_010.jpg)
-<p>Figura 3.10 - Diagrama de comunicación entre el servidor y los dos tipos de agentes</p>
-
-Este podría ser el caso en situaciones en las que queremos monitorizar principalmente de forma pasiva, pero, por ejemplo, la monitorización de ficheros log con el agente Zabbix debe hacerse con un agente Zabbix activo. Entonces podemos combinar nuestros modos y asegurarnos de utilizar la escala completa de nuestras características proporcionadas en el agente Zabbix.
-
-## Ver también
-Hay un montón de cosas pasando bajo el capó del agente Zabbix 2; si estás interesado en aprender más sobre el núcleo del agente Zabbix 2, echa un vistazo a esta interesante entrada del blog de Alexey Petrov: https://blog.zabbix.com/magic-of-new-zabbix-agent/8460/
 
 ------------
 ## Trabajando con monitorización SNMP
@@ -602,9 +452,9 @@ Una característica interesante en Zabbix 6 es la posibilidad de ocultar macros 
 	Figura 3.14 - Texto secreto de Zabbix utilizado para ocultar datos sensibles (autenticación)
 </p>
 
-11. Ahora, después de aplicar estos cambios haciendo clic en Actualizar, deberíamos ser capaces de monitorizar nuestro servidor Linux a través de SNMPv3. Vayamos a **Monitorización** | **Hosts** y comprobemos la página Últimos datos de nuestro nuevo host:
-![Figura 3.15 - SNMP Últimos datos para el host lar-book-agent_snmp](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_014.jpg)
-<p>Figura 3.15 - SNMP Últimos datos para el host lar-book-agent_snmp</p>
+11. Ahora, después de aplicar estos cambios haciendo clic en Actualizar, deberíamos ser capaces de monitorizar nuestro servidor Linux a través de SNMPv3. Vayamos a **Monitorización** | **Hosts** y comprobemos la página Latest data de nuestro nuevo host:
+![Figura 3.15 - SNMP Latest data para el host lar-book-agent_snmp](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_014.jpg)
+<p>Figura 3.15 - SNMP Latest data para el host lar-book-agent_snmp</p>
 
 Tenga en cuenta que sus datos pueden tardar algún tiempo en aparecer aquí.
 
@@ -636,7 +486,7 @@ Si sondeamos ese OID con la herramienta SnmpWalk CLI o con nuestro servidor Zabb
 Eso incluye nuestro OID `1.3.6.1.4.1.2021.4.6.0` con el valor que contiene nuestra memoria libre. Así es como se construye SNMP, como un árbol.
 
 ------------
-## Creación de comprobaciones sencillas de Zabbix y el atrapador de Zabbix
+## Creación de comprobaciones sencillas de Zabbix y el trap de Zabbix
 En esta receta, vamos a repasar dos comprobaciones que pueden ayudarte a construir algunas configuraciones más personalizadas. Las comprobaciones simples de Zabbix te proporcionan una forma sencilla de monitorizar algunos datos específicos. El Zabbix trapper se combina con el Zabbix sender para obtener datos de tus hosts en el servidor, permitiendo algunas opciones de scripting. Vamos a empezar.
 
 ### Preparación
@@ -667,7 +517,7 @@ Vamos a crear un nuevo elemento con los siguientes valores, y después de hacerl
 <em>**Nota importante**</em>
 Aquí estamos añadiendo el elemento clave `net.tcp.services[ssh,,22]`. El puerto en este caso es opcional, ya que podemos especificar el servicio SSH con un puerto diferente si queremos.
 
-5. Ahora deberíamos ser capaces de ver si nuestro servidor está aceptando conexiones SSH en el puerto 22 en nuestra pantalla de Últimos datos. Navegue a Monitorización | Hosts y compruebe en la pantalla Últimos datos nuestro nuevo valor:
+5. Ahora deberíamos ser capaces de ver si nuestro servidor está aceptando conexiones SSH en el puerto 22 en nuestra pantalla de Últimos datos. Navegue a **Monitoring** | **Hosts** y compruebe en la pantalla **Latest data** nuestro nuevo valor:
 ![Figura 3.20 - Zabbix Última página de datos para el host lar-book-agent_simple, elemento puerto 22 comprobado](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_020.jpg)
 <p>Figura 3.20 - Zabbix Última página de datos para el host lar-book-agent_simple, elemento puerto 22 comprobado</p>
 
@@ -688,7 +538,7 @@ Eso es todo lo que hay que hacer para crear tus comprobaciones simples en Zabbix
 ![Figura 3.23 - Última página de datos de nuestro elemento de comprobación del puerto 22](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_023.jpg)
 <p>Figura 3.23 - Última página de datos de nuestro elemento de comprobación del puerto 22</p>
 
-Como puede ver, hay un valor legible por humanos que ahora muestra Arriba o Abajo, lo que nos da una entrada legible por humanos, que es más fácil de entender. Ahora pasemos al elemento atrapador de Zabbix.
+Como puede ver, hay un valor legible por humanos que ahora muestra Arriba o Abajo, lo que nos da una entrada legible por humanos, que es más fácil de entender. Ahora pasemos al elemento trap de Zabbix.
 #### Creación de un trapper
 Podemos hacer algunas cosas interesantes con los elementos trapper de Zabbix una vez que tengamos configuraciones más avanzadas. Pero por ahora, vamos a crear un elemento en nuestro host `lar-book-agent_simple`:
 1. Ve a **Configuration** | **Hosts** y haz click en el host, luego ve a **Items**. Queremos crear un nuevo elemento aquí de nuevo haciendo clic en el botón Crear elemento.
@@ -767,6 +617,7 @@ Veamos cómo podemos ampliar nuestros items empezando por los items calculados.
 2. Lo que vamos a hacer ahora es crear un item calculado que nos mostrará la utilización media de memoria durante un periodo de 15 minutos. Podemos usar este valor para determinar cuán ocupado estuvo nuestro host durante ese período, sin tener que mirar los gráficos.
 
 3. Hagamos clic en el botón Create item y comencemos a crear nuestro nuevo item calculado. Queremos que nuestro elemento tenga los siguientes valores:
+
 ![Figura 3.30 - Página de configuración de elementos de Zabbix, memoria media utilizada](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_030.jpg)
 <p>Figura 3.30 - Página de configuración de elementos de Zabbix, memoria media utilizada</p>
 
