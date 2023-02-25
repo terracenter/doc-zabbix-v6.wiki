@@ -364,25 +364,23 @@ Ahora deberíamos ser capaces de ver si nuestro host monitorizado ha enviado el 
 ![Figura 3.26 - Última página de datos de Zabbix para el host lar-book-agent_simple, elemento receptor de trampas](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_026.jpg)
 <p>Figura 3.26 - Última página de datos de Zabbix para el host lar-book-agent_simple, elemento receptor de trampas</p>
 
-Zabbix está construido para ser flexible y debe ser capaz de monitorizar casi cualquier cosa que pueda necesitar. En este capítulo, vamos a aprender más acerca de cómo trabajar con Zabbix para construir un montón de diferentes opciones para la monitorización. Vamos a ir sobre ellos receta por receta, por lo que va a terminar con una sólida comprensión de cómo funcionan. Cubriremos las siguientes recetas sobre los diferentes tipos de monitorización:
-- Configuración de la monitorización del agente Zabbix
-- Trabajando con monitorización SNMP
-- Creación de comprobaciones simples Zabbix y atrapador (trapper) Zabbix
-- Trabajo con elementos calculados y dependientes
-- Creación de comprobaciones externas
-- Configuración de la monitorización JMX
-- Configuración de la monitorización de bases de datos
-- Configuración de la monitorización del agente HTTP
-- Uso del preprocesamiento de Zabbix para modificar los valores de los elementos
+Ahí está, nuestro tramper Zabbix en nuestro frontend Zabbix.
 
-## Requisitos técnicos
-Necesitaremos un servidor Zabbix capaz de realizar monitorización, con los siguientes requisitos:
-- Un servidor con el servidor Zabbix instalado en una distribución Linux de su elección, como CentOS o Ubuntu, pero una distribución como Debian, Rocky Linux, o cualquier otra le vendrá igual de bien
-- Un servidor MariaDB para monitorizar
+### Cómo funciona...
+Ahora que hemos construido nuestros nuevos elementos, vamos a ver cómo funcionan sumergiéndonos en el lado teórico de las comprobaciones simples y las trampas de Zabbix.
 
-Utilizaré el mismo servidor que usamos en el capítulo anterior, pero cualquier servidor Zabbix puede servir.
+#### Comprobaciones simples
+Las comprobaciones simples de Zabbix son básicamente una lista de comprobaciones incorporadas hechas para monitorizar ciertos valores. Hay una lista y descripción disponible en la documentación de Zabbix para todas las comprobaciones simples que están disponibles aquí: https://www.zabbix.com/documentation/current/manual/config/items/itemtypes/simple_checks.
 
-------------
+Todas estas comprobaciones son realizadas por el servidor Zabbix para recoger datos de un host monitorizado. Por ejemplo, cuando hacemos la comprobación simple de Zabbix para comprobar si un puerto está abierto, nuestro servidor Zabbix pregunta si puede alcanzar ese puerto y lo convierte en un estado que podemos ver en nuestro frontend Zabbix.
+
+Esto significa que si el firewall de su host monitorizado está bloqueando el puerto 22 desde el servidor Zabbix, obtendremos un valor de servicio está caído. Sin embargo, esto no significa necesariamente que SSH no se esté ejecutando en el servidor; simplemente significa que SSH está caído visto desde el lado del servidor Zabbix o proxy.
+![Figura 3.27 - Diagrama de comunicación servidor-host de Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_027.jpg)
+p>Figura 3.27 - Diagrama de comunicación servidor-host de Zabbix</p>
+
+**Sugerencia**
+
+Tenga en cuenta que trabajar con comprobaciones simples depende de factores externos como la configuración del cortafuegos en el host monitorizado. Cuando construya sus propias comprobaciones simples, asegúrese de comprobar también estos factores.
 
 ### Trappers
 Cuando trabajamos con Zabbix zender, estamos haciendo exactamente lo contrario de la mayoría de los controles. Estamos construyendo un elemento en nuestro servidor Zabbix, que nos permite capturar elementos trapper. Esto nos permite construir algunos chequeos personalizados para enviar datos a nuestro servidor Zabbix desde un host monitorizado:
