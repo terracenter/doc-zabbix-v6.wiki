@@ -780,3 +780,51 @@ Veamos cómo podemos ampliar nuestros items empezando por los items calculados.
 
 6. Ahora podemos ver claramente que estamos calculando la media de 15 minutos de la utilización de memoria en nuestro elemento recién creado.
 
+------------
+
+
+## Creación de comprobaciones externas
+Para ampliar aún más la funcionalidad de Zabbix, podemos utilizar nuestros propios scripts personalizados, que son utilizados por los chequeos externos de Zabbix. No todo lo que queremos monitorizar será siempre estándar en Zabbix, aunque mucho lo es. Siempre hay algo que podría faltar, y las comprobaciones externas son sólo una forma de evitar algunas de ellas.
+
+### Preparación
+Para esta receta, vamos a necesitar sólo nuestro servidor Zabbix. Podemos crear un elemento en nuestro `host lar-book-centos`, que es nuestro host monitorizado del servidor Zabbix.
+
+### Cómo hacerlo...
+1. En primer lugar, vamos a asegurarnos de que la configuración de nuestro servidor Zabbix está establecida correctamente. Ejecute lo siguiente en la CLI del servidor Zabbix:
+`cat /etc/zabbix/zabbix_server.conf | grep ExternalScripts=`
+
+2. Esto debería mostrarnos la ruta donde colocaremos el script que utiliza el chequeo externo de Zabbix. Por defecto, es `/usr/lib/zabbix/externalscripts/`, y crearemos un nuevo script llamado `test_external` en esta carpeta con el siguiente comando:
+```bash
+vim /usr/lib/zabbix/externalscripts/test_external
+```
+Añade el siguiente código a este archivo y guárdalo:
+```bash
+#!/bin/bash
+echo $1
+```
+3. Asegúrese de que nuestro servidor Zabbix puede ejecutar el script añadiendo los permisos adecuados al archivo. El usuario zabbix en su servidor Linux debe ser capaz de acceder y ejecutar el archivo:
+chmod +x /usr/lib/zabbix/externalscripts/test_external
+```bash
+chown zabbix:zabbix /usr/lib/zabbix/externalscripts/test_external
+```
+4. Ahora estamos listos para ir a nuestro host para crear un nuevo elemento. Vaya a **Configuration** | **Hosts**, seleccione nuestro host,** lar-book-centos**, y haga clic en el botón **Create item**. Queremos que este item obtenga las siguientes variables:
+![Figura 3.41 - Página de configuración de elementos de Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_041.jpg)
+<p>Figura 3.41 - Página de configuración de elementos de Zabbix</p>
+5. Después de añadir este nuevo elemento, naveguemos a **Monitoring** | **Hosts** y comprobemos la página **Latest data** para nuestro host. Deberíamos obtener nuestra variable Test devuelta por nuestro script como Último valor en Zabbix, como se muestra en la siguiente captura de pantalla:
+![Figura 3.42 - Página de últimos datos de Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_042.jpg)
+<p>Figura 3.42 - Página de últimos datos de Zabbix</p>
+<p>
+**Sugerencia**
+</p>
+Utilice las macros del frontend como variables para enviar datos desde su frontend a sus scripts. Puede automatizar aún más sus comprobaciones con esto para mejorar sus comprobaciones externas.
+
+### Cómo funciona...
+Las comprobaciones externas parecen tener una curva de aprendizaje empinada, pero en realidad son bastante simples desde el lado de Zabbix. Todo lo que hacemos es enviar un comando a un script externo y esperar un resultado:
+![Figura 3.43 - Diagrama de comunicación del script externo del servidor Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_043.jpg)
+<p>Figura 3.43 - Diagrama de comunicación del script externo del servidor Zabbix</p>
+
+Como en nuestro ejemplo, enviamos el valor Test a nuestro script, el cual, a su vez, nos lo devuelve como $1.
+
+Cuando se tiene un buen conocimiento de un lenguaje de programación como Python, se puede utilizar esta función para construir muchas más expansiones sobre el actual conjunto de características existentes de Zabbix - una herramienta simple pero poderosa para trabajar.
+
+
