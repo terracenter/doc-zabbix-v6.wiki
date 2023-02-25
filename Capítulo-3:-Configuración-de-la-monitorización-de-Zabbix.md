@@ -79,7 +79,7 @@ systemctl restart zabbix-agent2
 ```
 5. A continuación, vaya al frontend de su servidor Zabbix y añada este host para su monitorización.
 
-6. Vaya a Configuración | Hosts en su frontend Zabbix y haga clic en Crear host en la esquina superior derecha.
+6. Vaya a **Configuration** | **Hosts** en su frontend Zabbix y haga clic en Crear host en la esquina superior derecha.
 
 7. Para crear este host en nuestro servidor Zabbix, tenemos que rellenar los valores como se ve en la siguiente captura de pantalla
 ![Figura 3.1 - Página de creación de host Zabbix para el host lar-book-agent  ](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_001.jpg)
@@ -94,10 +94,12 @@ systemctl restart zabbix-agent2
 8. Asegúrese de añadir la dirección IP correcta a la configuración de la interfaz del agente.
 
 9. También es importante añadir una plantilla a este host, que con Zabbix 6 debe hacerse en la misma pestaña. Como se trata de un servidor Linux monitorizado por un agente Zabbix, vamos a añadir la plantilla out-of-the-box correcta, como se muestra en la siguiente captura de pantalla:
+
 ![Figura 3.2 - Página de plantilla de host Zabbix para el host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_002.jpg)
 <p>Figura 3.2 - Página de plantilla de host Zabbix para el host lar-book-agent</p>
 
 10. Pulsa el botón azul Añadir y habrás terminado de crear este host agente. Ahora que tienes este host, asegúrate de que el icono ZBX se vuelve verde, indicando que este host está activo y siendo monitorizado por el agente pasivo de Zabbix:
+
 ![Figura 3.3 - Página de configuración de hosts de Zabbix, host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_003.jpg)
 <p>Figura 3.3 - Página de configuración de hosts de Zabbix, host lar-book-agent</p>
 
@@ -129,23 +131,27 @@ Ten en cuenta que si estás trabajando con múltiples servidores Zabbix o proxie
 systemctl restart zabbix-agent2
 ```
 5. A continuación, vaya al frontend de su servidor Zabbix y vamos a añadir otro host con una plantilla para hacer comprobaciones activas en lugar de pasivas.
-6. En primer lugar, vamos a cambiar el nombre de nuestro host pasivo. Para ello, vaya a **Configuración** | **Hosts** en su frontend Zabbix y haga clic en el host que acabamos de crear. Cambia el **nombre del host** como sigue:
+
+6. En primer lugar, vamos a cambiar el nombre de nuestro host pasivo. Para ello, vaya a **Configuration** | **Hosts** en su frontend Zabbix y haga clic en el host que acabamos de crear. Cambia el **nombre del host** como sigue:
+
 ![Figura 3.5 - Página de configuración del host Zabbix lar-book-agent_passive](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_005.jpg)
 <p>Figura 3.5 - Página de configuración del host Zabbix lar-book-agent_passive</p>
 
 Hacemos esto porque para un agente Zabbix activo, el nombre de host en el archivo de configuración del agente Zabbix necesita coincidir con la configuración de nuestro host como se ve en el frontend de Zabbix.
 
 7. Haga clic en el botón azul **Actualizar** para guardar los cambios.
-8. Vaya a **Configuración** | **Hosts** en su frontend Zabbix y haga clic en **Crear** host en la esquina superior derecha.
+8. Vaya a **Configuration** | **Hosts** en su frontend Zabbix y haga clic en **Crear** host en la esquina superior derecha.
 9. Ahora vamos a crear el host de la siguiente manera:
 ![Figura 3.6 - Página de configuración de host Zabbix para el host lar-book-agent](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_006.jpg)
 <p>Figura 3.6 - Página de configuración de host Zabbix para el host lar-book-agent</p>10. Además, asegúrese de añadir la plantilla correcta, llamada `Linux por el agente de Zabbix activo`:
 
 ![ Figura 3.7 - Página de plantilla de host Zabbix para el host lar-book-agent ](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_007.jpg)
 <p> Figura 3.7 - Página de plantilla de host Zabbix para el host lar-book-agent </p>
+
 Tenga en cuenta que el icono ZBX no se pondrá verde para un agente activo. Pero cuando navegamos a **Monitoring** | **Hosts** y comprobamos **Latest data**, podemos ver nuestros datos activos entrando.
 
-<em>**Consejo**</em>
+**Consejo**
+
 Como se habrá dado cuenta hace un momento, un agente Zabbix puede funcionar en modo pasivo y activo al mismo tiempo. Tenga esto en cuenta cuando cree sus propias plantillas de agente Zabbix, ya que a veces puede querer combinar los tipos de comprobación.
 
 ## Cómo funciona...
@@ -215,7 +221,7 @@ view    systemview    included   .1
 systemctl enable snmpd
 systemctl start snmpd
 ```
-Esto es todo lo que necesitamos hacer en el lado del host Linux; ahora podemos ir al frontend de Zabbix para configurar nuestro host. Vaya a **Configuración** | **Hosts** en su frontend Zabbix y haga clic en Crear host en la esquina superior derecha.
+Esto es todo lo que necesitamos hacer en el lado del host Linux; ahora podemos ir al frontend de Zabbix para configurar nuestro host. Vaya a **Configuration** | **Hosts** en su frontend Zabbix y haga clic en Crear host en la esquina superior derecha.
 
 6. Ahora rellene la página de configuración del host:
 ![Figura 3.11 - Página de configuración de host Zabbix para el host lar-book-agent_snmp](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_011.jpg)
@@ -227,7 +233,8 @@ Esto es todo lo que necesitamos hacer en el lado del host Linux; ahora podemos i
 ![Figura 3.12 - Añadir la plantilla Linux SNMP al host](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_012.jpg)
 <p>Figura 3.12 - Añadir la plantilla Linux SNMP al host</p>
 
-<em>**Consejo**</em>
+**Consejo**
+
 Al actualizar desde una versión anterior de Zabbix a Zabbix 6, no obtendrás todas las nuevas plantillas out-of-the-box. Si crees que te faltan algunas plantillas, puedes descargarlas en el repositorio Git de Zabbix: https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates.
 
 9. Estamos utilizando algunas macros en nuestra configuración aquí para el nombre de usuario y contraseña. Podemos utilizar estas macros para añadir un montón de hosts con las mismas credenciales. Esto es muy útil, por ejemplo, si tienes un montón de switches con las mismas credenciales SNMPv3.
@@ -237,7 +244,8 @@ Rellenemos las macros en **Administración** | **General** y utilicemos el despl
 ![Figura 3.13 - Página de macros globales de Zabbix con macros SNMP](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_013.jpg)
 <p>Figura 3.13 - Página de macros globales de Zabbix con macros SNMP</p>
 
-<em>**Consejo**</em>
+**Consejo**
+
 Una característica interesante en Zabbix 6 es la posibilidad de ocultar macros en el frontend utilizando el tipo de macro Texto secreto. Hay que tener en cuenta que las macros de tipo Secret text siguen sin estar encriptadas en la base de datos de Zabbix, y para macros totalmente encriptadas necesitaríamos algo como HashiCorp Vault. Consulta la documentación para más información: https://www.zabbix.com/documentation/current/en/manual/config/secrets.
 
 10. Usa el desplegable para cambiar `{$SNMPV3_AUTH}` y `{$SNMPV3_PRIV}` a Secret text:
@@ -247,12 +255,14 @@ Una característica interesante en Zabbix 6 es la posibilidad de ocultar macros 
 </p>
 
 11. Ahora, después de aplicar estos cambios haciendo clic en Actualizar, deberíamos ser capaces de monitorizar nuestro servidor Linux a través de SNMPv3. Vayamos a **Monitoring** | **Hosts** y comprobemos la página **Latest data** de nuestro nuevo host:
+
 ![Figura 3.15 - SNMP Lasta data para el host lar-book-agent_snmp](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_014.jpg)
 <p>Figura 3.15 - SNMP Lasta data para el host lar-book-agent_snmp</p>
 
 Tenga en cuenta que sus datos pueden tardar algún tiempo en aparecer aquí.
 
-<em>**Consejo**</em>
+**Consejo**
+
 Cuando se trabaja con macros, hay tres niveles en orden de cascada: Macros de nivel global, de plantilla y de host. Cuando trabaje con macros de nivel Global, tenga en cuenta que no se exportan con plantillas o hosts. En la mayoría de los casos, es mejor utilizar el nivel de plantilla y el nivel de host, para mantener sus exportaciones independientes de la configuración global de Zabbix.
 ## Cómo funciona...
 Cuando creamos un host como hicimos en el paso 4, Zabbix sondea el host usando SNMP. El sondeo SNMP funciona con OIDs SNMP. Por ejemplo, cuando sondeamos el elemento llamado Memoria libre, le pedimos al agente SNMP que se ejecuta en nuestro host Linux que nos proporcione el valor de 1.3.6.1.4.1.2021.4.6.0. Ese valor es devuelto a nosotros en el host. Ese valor es entonces devuelto a nosotros en el servidor Zabbix:
@@ -294,12 +304,12 @@ Trabajar con cheques simples es bastante sencillo, como su nombre indica, así q
 #### Creación de comprobaciones simples
 Vamos a crear una comprobación simple para monitorizar si un servicio está ejecutándose y aceptando conexiones TCP en un puerto determinado:
 
-1. Para ello, tendremos que crear un nuevo host en el frontend de Zabbix. Vaya a **Configuración** | **Hosts** en su interfaz Zabbix y haga clic en Crear host en la esquina superior derecha.
+1. Para ello, tendremos que crear un nuevo host en el frontend de Zabbix. Vaya a **Configuration** | **Hosts** en su interfaz Zabbix y haga clic en Crear host en la esquina superior derecha.
 2. Cree un host con la siguiente configuración:
 ![Figura 3.17 - Página de configuración de host Zabbix para el host lar-book-agent_simple](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_017.jpg)
 <p>Figura 3.17 - Página de configuración de host Zabbix para el host lar-book-agent_simple</p>
 
-3. Ahora vaya a **Configuración** | **Hosts**, haga clic en el host recién creado, y vaya a **Items**. Queremos crear un nuevo elemento aquí haciendo clic en el botón Crear elemento.
+3. Ahora vaya a **Configuration** | **Hosts**, haga clic en el host recién creado, y vaya a **Items**. Queremos crear un nuevo elemento aquí haciendo clic en el botón Crear elemento.
 Vamos a crear un nuevo elemento con los siguientes valores, y después de hacerlo, haremos clic en el botón Añadir en la parte inferior de la página:
 ![Figura 3.18 - Página de configuración de elementos de Zabbix para la comprobación del puerto 22 en el host lar-book-agent_simple](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_018.jpg)
 <p>Figura 3.18 - Página de configuración de elementos de Zabbix para la comprobación del puerto 22 en el host lar-book-agent_simple</p>
@@ -376,7 +386,7 @@ Todas estas comprobaciones son realizadas por el servidor Zabbix para recoger da
 
 Esto significa que si el firewall de su host monitorizado está bloqueando el puerto 22 desde el servidor Zabbix, obtendremos un valor de servicio está caído. Sin embargo, esto no significa necesariamente que SSH no se esté ejecutando en el servidor; simplemente significa que SSH está caído visto desde el lado del servidor Zabbix o proxy.
 ![Figura 3.27 - Diagrama de comunicación servidor-host de Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_027.jpg)
-p>Figura 3.27 - Diagrama de comunicación servidor-host de Zabbix</p>
+<p>Figura 3.27 - Diagrama de comunicación servidor-host de Zabbix</p>
 
 **Sugerencia**
 
@@ -394,7 +404,7 @@ Por ejemplo, es utilizado por algunas empresas que escriben su propio software p
 
 ------------
 
-## Trabajar con elementos calculados y dependientes
+## Trabajar con items calculados y dependientes
 Los elementos calculados y dependientes se utilizan en Zabbix para producir valores adicionales a partir de valores existentes. A veces, ya hemos recogido un valor y necesitamos hacer algo más con los valores creados por ese elemento. Podemos hacer exactamente eso utilizando elementos calculados y dependientes.
 
 ### Preparándonos
@@ -423,7 +433,10 @@ Veamos cómo podemos ampliar nuestros items empezando por los items calculados.
 ![Figura 3.32 - Última página de datos de Zabbix para el host lar-book-agent_passive, elementos de memoria](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_032.jpg)
 <p>Figura 3.32 - Última página de datos de Zabbix para el host lar-book-agent_passive, elementos de memoria</p>
 
-6. Ahora podemos ver claramente que estamos calculando la media de 15 minutos de la utilización de memoria en nuestro elemento recién creado.
+Ahora podemos ver claramente que estamos calculando la media de 15 minutos de la utilización de memoria en nuestro elemento recién creado.
+
+
+
 
 ------------
 
