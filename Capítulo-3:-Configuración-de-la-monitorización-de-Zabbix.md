@@ -196,7 +196,7 @@ Monitorizar mediante SNMP polling es fácil y muy potente. Empezaremos configura
 1. Empecemos emitiendo los siguientes comandos para instalar SNMP en nuestro host.
 Para sistemas basados en RHEL:
 ```bash
-apt install snmp snmpd libsnmp-dev
+dnf install net-snmp net-snmp-utils
 ```
 Para sistemas Ubuntu:
 ```bash
@@ -488,5 +488,185 @@ Las comprobaciones externas parecen tener una curva de aprendizaje empinada, per
 Como en nuestro ejemplo, enviamos el valor Test a nuestro script, el cual, a su vez, nos lo devuelve como $1.
 
 Cuando se tiene un buen conocimiento de un lenguaje de programación como Python, se puede utilizar esta función para construir muchas más expansiones sobre el actual conjunto de características existentes de Zabbix - una herramienta simple pero poderosa para trabajar.
+
+***
+
+
+## Configuración de la monitorización JMX
+Zabbix incorpora la monitorización JMX para que podamos monitorizar nuestras aplicaciones Java. En esta receta, vamos a ver cómo supervisar Apache Tomcat con Zabbix JMX para que podamos tener una idea de lo que esta opción de monitoreo se trata.
+
+### Preparándonos
+Para prepararnos para esta receta, vamos a necesitar nuestro servidor Zabbix para monitorizar nuestra aplicación JMX.
+
+He utilizado una máquina CentOS 7 para el ejemplo de esta receta, con Tomcat instalado. Puede ser bastante complicado utilizar Tomcat en versiones posteriores de CentOS debido a las dependencias de paquetes, por lo que recomiendo seguir con CentOS 7 para el ejemplo. Puedes añadir lo siguiente a tu configuración de Tomcat después de la instalación para que funcione en nuestra receta:
+
+```bash
+JAVA_OPTS="-Djava.rmi.server.hostname=10.16.16.155 
+dcom.sun.management.jmxremote 
+dcom.sun.management.jmxremote.port=12345
+dcom.sun.management.jmxremote.authenticate=false 
+dcom.sun.management.jmxremote.ssl=false"
+```
+Si desea configurar la monitorización JMX en su entorno de producción, puede utilizar la configuración que probablemente ya haya configurado allí. Basta con cambiar el puerto y la dirección IP en consecuencia.
+
+### Cómo hacerlo...
+Para configurar la monitorización JMX, vamos a añadir un host a nuestro servidor Zabbix que monitorizará nuestra instalación Apache Tomcat. Pero primero, tendremos que añadir algunos ajustes a nuestro archivo` /etc/zabbix/zabbix_server.conf`:
+
+1. Vamos a editar el archivo `zabbix_server.conf` iniciando sesión en nuestro servidor Zabbix y ejecutando el siguiente comando:
+```bash
+vim /etc/zabbix/zabbix_server.conf
+```
+2. A continuación, tendremos que añadir las siguientes líneas a este archivo:
+```bash
+JavaGateway=127.0.0.1
+StartJavaPollers=5
+```
+**Consejo**
+
+Es posible instalar su pasarela Java en un host separado de su Zabbix. De esta manera podemos repartir la carga y escalar más fácilmente. Simplemente instálelo en un host separado y añada la dirección IP de ese host al parámetro JavaGateway. No haremos esto en el ejemplo, sino que mantendremos la configuración de la pasarela Java en el propio host del servidor Zabbix.
+
+3. También tendremos que instalar la aplicación zabbix-java-gateway en nuestro servidor Zabbix con el siguiente comando.
+
+Sistemas basados en RHEL:
+```bash
+dnf install zabbix-java-gateway
+systemctl enable zabbix-java-gateway
+systemctl start zabbix-java-gateway
+systemctl restart zabbix-server
+```
+Sistemas Ubuntu:
+```bash
+apt install zabbix-java-gateway
+systemctl enable zabbix-java-gateway
+systemctl start zabbix-java-gateway
+systemctl restart zabbix-server
+```
+Eso es todo lo que tenemos que hacer en el lado del servidor de las cosas para obtener JMX monitoreo para trabajar. Zabbix no incluye esta configuración por defecto, por lo que necesitamos añadir el texto a nuestro archivo e instalar la aplicación.
+
+4. Para empezar con la monitorización de nuestro host JMX, vaya a Configuración | Hosts en su frontend Zabbix y haga clic en Crear host en la esquina superior derecha.
+
+A continuación, vamos a añadir un host con la siguiente configuración:
+
+![Figura 3.44 - Página de configuración de elementos de Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_044.jpg)
+<p>Figura 3.44 - Página de configuración de elementos de Zabbix</p>
+
+Después de esto, nuestro icono JMX debería volverse verde; comprobémoslo en **Monitoring** | **Hosts**. Debería verse así:
+
+![Figura 3.46 - Página de últimos datos de Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_046.jpg)
+<p>Figura 3.46 - Página de últimos datos de Zabbix</p>
+
+### Cómo funciona...
+Zabbix utiliza una pasarela Java alojada en el propio servidor Zabbix o en otro servidor (proxy) para monitorizar aplicaciones JMX:
+
+![Figura 3.47 - Diagrama de comunicación entre el servidor Zabbix y Java](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_047.jpg)
+<p>Figura 3.47 - Diagrama de comunicación entre el servidor Zabbix y Java</p>
+
+Zabbix sondea la pasarela Java y ésta, a su vez, se comunica con nuestra aplicación JMX, como lo hace con Tomcat en nuestro ejemplo. Los datos a su vez son devueltos a través de la misma ruta y podemos ver nuestros datos en nuestro servidor Zabbix.
+
+### Ver también
+Hay un montón de aplicaciones que pueden ser monitorizadas a través de Zabbix JMX. Echa un vistazo a la página de monitorización e integraciones de Zabbix para más usos de la monitorización JMX de Zabbix: https://www.zabbix.com/integrations/jmx.
+
+***
+
+## Configuración de la supervisión de bases de datosConfiguración de la supervisión de bases de datos
+Las bases de datos son un agujero negro para muchos ingenieros: se escriben datos en ellas y se hace algo con ellos. ¿Pero qué pasa si quieres saber más sobre la salud de tu base de datos? Ahí es donde entra en juego la monitorización de bases de datos de Zabbix: podemos utilizarla para monitorizar la salud de nuestra base de datos.
+
+### Preparándonos
+Vamos a monitorizar nuestra base de datos Zabbix, por comodidad. Esto significa que todo lo que vamos a necesitar es nuestro servidor Zabbix instalado con nuestra base de datos en él. Vamos a utilizar MariaDB en este ejemplo, así que si usted tiene una configuración PostgreSQL, asegúrese de instalar una instancia MariaDB en un host Linux.
+
+### Cómo hacerlo...
+Antes de empezar con la configuración del elemento, tendremos que hacer algunas cosas en el lado CLI del servidor:
+
+1. Empecemos por instalar los módulos necesarios en nuestro servidor.
+Sistemas basados en RHEL:
+```bash
+dnf install unixODBC mariadb-connector-odbc
+```
+Sistemas Ubuntu:
+```bash
+apt install odbc-mariadb unixodbc unixodbc-dev odbcinst
+```
+2. Ahora vamos a comprobar si existen nuestros archivos de configuración de Open Database Connectivity (ODBC):
+El resultado debería ser el siguiente:
+```bash
+unixODBC 2.3.7
+DRIVERS............: /etc/odbcinst.ini
+SYSTEM DATA SOURCES: /etc/odbc.ini
+FILE DATA SOURCES..: /etc/ODBCDataSources
+USER DATA SOURCES..: /root/.odbc.ini
+SQLULEN Size.......: 8
+SQLLEN Size........: 8
+SQLSETPOSIROW Size.: 8
+```
+3. Si la salida es correcta, podemos ir a la CLI de Linux y continuar editando odbc.ini para conectarnos a nuestra base de datos:
+```bash
+vim /etc/odbc.ini
+```
+Ahora rellene la información de su base de datos Zabbix. Se verá así:
+```bash
+[book]
+Description = MySQL book test database
+Driver      = mariadb
+Server      = 127.0.0.1
+Port        = 3306
+Database    = zabbix
+```
+4. Ahora vamos a probar si nuestra conexión funciona como esperábamos ejecutando esto:
+```bash
+isql -v book
+```
+Deberías recibir un mensaje diciendo Conectado; si no es así, comprueba tus archivos de configuración e inténtalo de nuevo.
+
+5. Ahora vamos al frontend de Zabbix para configurar nuestra primera comprobación de base de datos. Vaya a **Configuration** | **Hosts** y haga clic en el host llamado `lar-book-centos`, o todavía podría ser llamado servidor Zabbix. Ahora vaya a Elementos; queremos crear un nuevo elemento aquí haciendo clic en el botón Crear elemento.
+
+**Consejo**
+
+Si aún no lo has hecho, una gran manera de mantener tu Zabbix estructurado es mantener todos los nombres de host en Zabbix iguales al nombre real del servidor. Cambie el nombre de su servidor Zabbix por defecto en el frontend a lo que realmente ha llamado a su servidor.
+
+Queremos añadir un elemento con los siguientes parámetros:
+
+![Figura 3.48 - Página de configuración de elementos Zabbix, elementos en la base de datos Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_048.jpg)
+<p>Figura 3.48 - Página de configuración de elementos Zabbix, elementos en la base de datos Zabbix</p>
+
+6. Asegúrese también de añadir una etiqueta al elemento:
+
+![Figura 3.49 - Página de configuración de elementos Zabbix, elementos en la base de datos Zabbix, pestaña Etiquetas](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_049.jpg)
+<p>Figura 3.49 - Página de configuración de elementos Zabbix, elementos en la base de datos Zabbix, pestaña Etiquetas</p>
+
+7. Ahora haga clic en el botón **Add** y haga clic en el nombre del host para añadir las macros, como se indica a continuación:
+
+![Figura 3.50 - Página de configuración de macros de host Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_050.jpg)
+<p>Figura 3.50 - Página de configuración de macros de host Zabbix</p>
+
+8. Ahora si vamos a **Monitoring** | **Hosts** y pulsamos en Últimos datos para nuestro host, veremos esto:
+
+![Figura 3.51 - Página de últimos datos de Zabbix para el host lar-book-centos, elementos en la base de datos de Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_051.jpg)
+<p>Figura 3.51 - Página de últimos datos de Zabbix para el host lar-book-centos, elementos en la base de datos de Zabbix</p>
+
+Ahora podemos ver directamente desde la base de datos cuántos elementos se han escrito en ella.
+
+
+### Cómo funciona...
+La monitorización de bases de datos de Zabbix funciona conectándose a tu base de datos con el middleware API ODBC. Cualquier base de datos soportada por ODBC puede ser consultada con la monitorización de bases de datos de Zabbix:
+
+![Figura 3.52 - Diagrama de comunicación entre el servidor Zabbix y ODBC](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_052.jpg)
+<p>Figura 3.52 - Diagrama de comunicación entre el servidor Zabbix y ODBC</p>
+
+Básicamente, su servidor Zabbix envía un comando con, por ejemplo, su consulta MySQL al conector ODBC. Su conector ODBC envía esta consulta a la base de datos a través de la API ODBC, que a su vez devuelve un valor a ODBC. ODBC reenvía el valor al servidor Zabbix y listo: tenemos un valor en nuestro elemento.
+
+### Y aún hay más...
+Puedes hacer un montón de consultas a tus bases de datos con la monitorización de bases de datos de Zabbix, pero ten en cuenta que estás trabajando con consultas reales. Consultar una base de datos requiere tiempo y capacidad de procesamiento, así que mantenga su monitorización de bases de datos estructurada y defina los tiempos de ejecución adecuados.
+
+Alternativamente, podemos utilizar el agente 2 de Zabbix para monitorizar la mayoría de las bases de datos de forma nativa. Esto puede mejorar la seguridad y el rendimiento y mantener la complejidad más baja.
+
+***
+
+
+
+
+
+
+
+
 
 
