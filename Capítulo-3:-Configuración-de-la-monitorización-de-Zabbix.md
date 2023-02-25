@@ -660,6 +660,53 @@ Puedes hacer un montón de consultas a tus bases de datos con la monitorización
 Alternativamente, podemos utilizar el agente 2 de Zabbix para monitorizar la mayoría de las bases de datos de forma nativa. Esto puede mejorar la seguridad y el rendimiento y mantener la complejidad más baja.
 
 ***
+## Configuración de la monitorización del agente HTTP
+Con el agente HTTP de Zabbix, podemos monitorizar una página web o API recuperando datos de ella. Por ejemplo, si hay un contador en una página web y queremos mantener un ojo en ese valor del contador, podemos hacerlo con el monitor HTTP de Zabbix.
+
+### Preparándonos
+Vamos a necesitar una página web para monitorizar y necesitaremos nuestro servidor Zabbix. Para su comodidad, hemos añadido una página a nuestro propio sitio web para recuperar un valor de. Aquí está la página: https://oicts.com/book-page/.
+
+Tenga en cuenta también que su servidor Zabbix necesitará una conexión activa a Internet para esta receta.
+
+### Cómo hacerlo...
+Vamos a sondear la página web especial que hemos creado para usted mostrando un recuento de visitantes que actualmente está configurado en ella. Se trata de un contador real del número de veces que los visitantes (únicos) han abierto la URL:
+
+1. Navegue a su frontend Zabbix y vaya a **Configuration** | **Hosts**, a continuación, haga clic en el host llamado `lar-book-agent_simple`.
+
+2. Ahora vaya a **item**; queremos crear un nuevo elemento aquí haciendo clic en el botón **Create item**. Vamos a necesitar crear un elemento de agente HTTP como se muestra en la siguiente captura de pantalla:
+
+![Figura 3.53 - Página de configuración de Zabbix Item, recuento de visitantes en la página oicts.com](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_053.jpg)
+<p>Figura 3.53 - Página de configuración de Zabbix Item, recuento de visitantes en la página oicts.com</p>
+
+3. No olvide editar Tipo de información.
+
+![Figura 3.54 - Página de configuración de Zabbix Item, recuento de visitantes en la página oicts.com, parte inferior de la página](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_054.jpg)
+<p>Figura 3.54 - Página de configuración de Zabbix Item, recuento de visitantes en la página oicts.com, parte inferior de la página</p>
+
+4. También necesitaremos añadir una etiqueta a este elemento.
+
+![Figura 3.55 - Página de configuración de elementos de Zabbix, recuento de visitantes en la página oicts.com, pestaña Etiquetas](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_055.jpg)
+<p>Figura 3.55 - Página de configuración de elementos de Zabbix, recuento de visitantes en la página oicts.com, pestaña Etiquetas</p>
+
+5. Utilice los siguientes pasos de preprocesamiento:
+
+![Figura 3.56 - Página de configuración de elementos de Zabbix, recuento de visitantes en la página oicts.com, pestaña Preprocesamiento](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_056.jpg)
+<p>Figura 3.56 - Página de configuración de elementos de Zabbix, recuento de visitantes en la página oicts.com, pestaña Preprocesamiento</p>
+
+6. Ahora navegue a **Monitoring** | **Hosts** y abra la página Últimos datos para nuestro host `lar-book-agent_simple`. Si todo está funcionando como debería, ahora deberíamos estar solicitando el recuento de visitantes de esta página cada 15 minutos de la siguiente manera:
+
+![Figura 3.57 - Página de últimos datos de Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_057.jpg)
+<p>Figura 3.57 - Página de últimos datos de Zabbix</p>
+
+### Cómo funciona...
+Lo que hacemos aquí es solicitar la página web completa a Zabbix navegando a la página con el agente HTTP y descargándola. Cuando tenemos el contenido completo de la página, en este caso, una página HTML/PHP, podemos procesar los datos:
+![Figura 3.58 - Diagrama que muestra la comunicación del agente HTTP de Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_058.jpg)
+<p>Figura 3.58 - Diagrama que muestra la comunicación del agente HTTP de Zabbix</p>
+
+Le pedimos a nuestro preprocesador mediante una regex que recorra el código solicitado y sólo muestre el número que hay detrás de donde pone Total Page Visits:.
+
+Todo lo que queda es el número, listo para que lo utilicemos en gráficos y otros tipos de visualización de datos.
+
 
 
 
