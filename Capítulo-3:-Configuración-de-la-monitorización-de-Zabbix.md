@@ -707,6 +707,139 @@ Le pedimos a nuestro preprocesador mediante una regex que recorra el código sol
 
 Todo lo que queda es el número, listo para que lo utilicemos en gráficos y otros tipos de visualización de datos.
 
+***
+
+## Usando el preprocesado de Zabbix para alterar los valores de los ítems
+
+El preprocesamiento de valores de ítems es una funcionalidad importante en Zabbix; podemos usarla para crear todo tipo de comprobaciones. Ya hemos hecho algo de preprocesamiento en este capítulo, pero vamos a profundizar un poco más en él y en lo que hace.
+
+### Comenzando
+
+Vamos a necesitar un servidor Zabbix para crear nuestra comprobación. También necesitaremos un agente Zabbix pasivo en un host Linux para obtener nuestros valores y preprocesarlos. Podemos utilizar el agente que se está ejecutando en nuestro servidor Zabbix para esto; en mi caso, este es `lar-book-centos`.
+
+### Cómo hacerlo...
+
+1. Vamos a empezar por iniciar sesión en nuestro frontend Zabbix e ir a **Configuration** | **Hosts**.
+2. Haz clic en el host de tu servidor Zabbix; en mi caso, se llama `lar-book-centos`.
+3. Ahora ve a Items y haz clic en el botón azul Create item en la esquina superior derecha. Vamos a crear un nuevo elemento con la siguiente información:
+   ![Figura 3.59 - Pantalla de creación de nuevo elemento, Obtener estadísticas de tráfico desde CLI](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_059.jpg)
+
+Figura 3.59 - Pantalla de creación de nuevo elemento, Obtener estadísticas de tráfico desde CLI</p>
+
+4. No olvide añadir su etiqueta:
+   ![Figura 3.60 - Pantalla de creación de nuevo elemento, Obtener estadísticas de tráfico de CLI, pestaña Etiquetas](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_060.jpg)
+
+Figura 3.60 - Pantalla de creación de nuevo elemento, Obtener estadísticas de tráfico de CLI, pestaña Etiquetas
+
+5. Asegúrese de cambiar `ens192` a su propia interfaz de red primaria. Puede encontrar su interfaz de red primaria iniciando sesión en la CLI de Linux y ejecutando lo siguiente:
+
+   ```bash
+    Ifconfig 
+   ```
+6. De vuelta en la pantalla de creación de **item**, haga clic en el botón azul **Add**. Este item utilizará el agente de Zabbix para ejecutar un comando remoto en la CLI de Linux.
+7. Cuando navegamos a este nuevo item, podemos ver que el item se convierte en no soportado. Esto se debe a que cuando usamos la clave **system.run**, necesitamos permitirla en la configuración del agente de Zabbix:d
+
+   ![Figura 3.61 - Información de item system.run sistema métrico no admitida](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_061.jpg)
+
+Figura 3.61 - Información de item `system.run` sistema métrico no admitida
+
+8. Acceda a la CLI Linux del host monitorizado y edite la configuración del agente Zabbix con esto:
+
+```bash
+vim /etc/zabbix/zabbix_agent2.conf
+
+```
+
+9. Vaya a la línea Option: **AllowKey** y añada **AllowKey=system.run[*]** como se muestra aquí:
+
+![Figura 3.62 - Fichero de configuración del agente Zabbix, AllowKey=system.run[*]](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_062.jpg)
+
+Figura 3.62 - Fichero de configuración del agente Zabbix, AllowKey=system.run[*]
+
+10. Guarde el archivo y reinicie el agente Zabbix con esto
+
+```bash
+systemctl restart zabbix-agent2 
+```
+
+11. De vuelta en el frontend de Zabbix, el error que notamos en el paso 7 debería desaparecer después de unos minutos.
+12. Navegue a **Monitoring** | **Latest data** y filtre en el host **lar-book-centos** de su servidor Zabbix y el nombre del nuevo item Obtener estadísticas de tráfico desde CLI.
+13. Ahora el valor debería ser extraído del host. Si hacemos clic en **History**, podemos ver el valor completo; debería tener el siguiente aspecto:![Figura 3.63 - Comando system.run del agente Zabbix ejecutando los resultados de ifconfig ens192](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_063.jpg)
+
+Figura 3.63 - Comando system.run del agente Zabbix ejecutando los resultados de ifconfig ens192
+
+14. La información que se ve en la imagen es demasiada para un solo item. Necesitamos dividirla. Usemos el preprocesado para obtener el número de bytes RX de la información.
+15. Vuelva a **Configuration** | **Hosts** y haga clic en el host de su servidor Zabbix. Vaya a **Items** de este host.
+16. Haga clic en el Item **Obtener estadísticas de tráfico de CLI** para editarlo. Cambie el nombre a `Total RX traffic in bytes for ens192` y añada `B` a Units, donde B significa bytes. Quedará así:
+
+![Figura 3.64 - Elemento system.run del agente Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_064.jpg)
+
+Figura 3.64 - Elemento system.run del agente Zabbix
+
+17. Añada su tag:
+
+    ![Figura 3.65 - Pantalla de creación de nuevo item, Obtener estadísticas de tráfico de CLI, pestaña Etiquetas](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_065.jpg)
+
+Figura 3.65 - Pantalla de creación de nuevo item, Obtener estadísticas de tráfico de CLI, pestaña Etiquetas
+
+18. Ahora haga clic en **Preprocessing** y pulse el botón subrayado **Add**.
+19. Se añadirá un campo de expresión regular (regex), que vamos a rellenar para que coincida con el número total de bytes de su interfaz. Rellene lo siguiente:
+
+![Figura 3.66 - Preprocesamiento del elemento system.run del agente Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_066.jpg)
+
+Figura 3.66 - Preprocesamiento del elemento system.run del agente Zabbix
+
+20. Asegúrese de seleccionar también la casilla **Custom on fail**.
+21. Hagamos clic de nuevo en el botón subrayado **Add** y utilicemos el menú desplegable de este nuevo paso para seleccionar **Discard unchanged**. El resultado final será el siguiente:
+
+![Figura 3.67 - Preprocesamiento del elemento system.run del agente Zabbix](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_067.jpg)
+
+Figura 3.67 - Preprocesamiento del elemento system.run del agente Zabbix
+
+22. Ahora podemos pulsar el botón azul Update para terminar de editar este elemento.
+23. Navegue de nuevo a **Monitoring** | **Latest data** y filtre sobre su host y el nuevo nombre del ítem, **Tráfico RX total en bytes para ens192**. Asegúrese de utilizar su propio nombre de interfaz.
+24. Ahora podemos ver nuestro valor entrando, y tenemos un elemento mostrando nuestro tráfico RX total para nuestra interfaz principal:
+
+![Figura 3.68 - Últimos datos del elemento de tráfico Zabbix Total RX](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_068.jpg)
+
+Figura 3.68 - Últimos datos del elemento de tráfico Zabbix Total RX
+
+### Cómo funciona...
+
+Ya hemos realizado algún preprocesamiento en la receta Trabajar con elementos calculados y dependientes para obtener datos de un elemento maestro. También hemos utilizado el preprocesamiento en la receta Configuración de la monitorización del agente HTTP para obtener un valor específico de una página web. Sin embargo, no hemos repasado los conceptos de preprocesamiento utilizados en esas recetas, así que vamos a repasarlos.
+
+Cuando se trabaja con preprocesamiento, es importante conocer la configuración básica. Echemos un vistazo a los datos entrantes antes de utilizar el preprocesamiento:
+
+![Figura 3.69 - Comando system.run del agente Zabbix ejecutando los resultados de ifconfig ens192](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_063.jpg)
+
+Figura 3.69 - Comando system.run del agente Zabbix ejecutando los resultados de ifconfig ens192
+
+Esto es mucha información. Cuando nos fijamos en cómo se utilizan los elementos de Zabbix, tratamos de poner la información comprensible en un solo elemento. Por suerte, podemos preprocesar este elemento antes de almacenar el valor en Zabbix. En la siguiente figura, podemos ver los pasos de preprocesamiento que añadimos a nuestro elemento:
+
+![Figura 3.70 - Preprocesamiento del elemento system.run del agente Zabbix con dos pasos](https://static.packt-cdn.com/products/9781803246918/graphics/image/B18275_03_070.jpg)
+
+Figura 3.70 - Preprocesamiento del elemento system.run del agente Zabbix con dos pasos
+
+Nuestro primer paso es una regex. Este paso se asegurará de utilizar sólo los números que necesitamos. Hacemos coincidir la palabra **RX**, luego la palabra **bytes**, y una secuencia de números después de ellas. De esta manera, terminamos con el número total de bytes RX en el grupo de captura 2. Por eso rellenamos `\2` en el campo de salida. También especificamos **Custom on fail**, que descartará cualquier valor si la regex no coincide.
+
+Nuestro segundo paso es descartar cualquier valor que sea igual al valor recibido anteriormente. En lugar de almacenar valores duplicados, simplemente los descartamos y ahorramos algo de espacio en nuestra base de datos Zabbix.
+
+**Consejo**
+
+Es mucho más fácil construir una regex cuando se utiliza una herramienta en línea como `https://regex101.com/`. Puedes ver qué número obtendrán tus grupos de captura, y también hay mucha información valiosa en las herramientas.
+
+Es importante señalar aquí que los pasos se ejecutan en la secuencia en que se definen en el frontend. Si el primer paso falla, el elemento se convierte en no soportado a menos que Custom on fail esté configurado para hacer otra cosa.
+
+Al añadir preprocesamiento a Zabbix, abrimos todo un abanico de opciones para nuestros elementos, y podemos alterar nuestros datos de casi cualquier forma que sea necesaria. Estos dos pasos son sólo el comienzo de las opciones que se abren al sumergirse en el mundo del preprocesamiento de Zabbix.
+
+### Ver también
+
+El preprocesamiento en Zabbix es un tema importante, y es imposible cubrir todos sus aspectos en una sola receta. Los dos pasos de preprocesamiento en el ejemplo de esta receta son sólo dos de las muchas opciones que podemos utilizar. Echa un vistazo a la documentación oficial de Zabbix para ver las otras opciones que podemos utilizar:
+
+https://www.zabbix.com/documentation/current/en/manual/config/items/preprocessing
+
+---
+
 
 
 
